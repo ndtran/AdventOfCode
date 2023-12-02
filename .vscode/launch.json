@@ -9,8 +9,8 @@
             "request": "launch",
             "name": "Launch Program",
             "skipFiles": ["<node_internals>/**"],
-            "program": "${workspaceFolder}/2022/day23.js",
-            "cwd": "${workspaceFolder}/2022"
+            "program": "${workspaceFolder}/2023/day01.js",
+            "cwd": "${workspaceFolder}/2023"
         }
     ]
 }
