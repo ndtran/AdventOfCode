@@ -21,7 +21,7 @@ try {
     const stage = "|.......|"
     let chamber = [floor, stage]
 
-    let maxRockFalling = 2022
+    let maxRockFalling = 1000000000000
     let step = 0
     let falling_rock_index = 0
     let isRockFalling = true

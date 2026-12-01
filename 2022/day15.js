@@ -71,28 +71,75 @@ try {
     // }   
     // console.log(nbPositionWithNoBeacon(10))
 
+    let positions = [] // [[sensorX, sensorY, beaconX, beaconY, distance]]
+
+    lines.forEach(line => {
+        let [sx, sy, bx, by] = line.match(regex).map(x => parseInt(x))
+        let d = Math.abs(sx-bx) + Math.abs(sy-by) 
+        positions.push([sx,sy,bx,by,d])
+    })
+
+    // PART 1
+    let devices = new Set()
+    let coverages = new Set()
 
     function calculateForRow(row) {
-        let devices = new Set()
-        let coverage = new Set()
-        lines.forEach(line => {
-            let [sx, sy, bx, by] = line.match(regex).map(x => parseInt(x))
-            let d = Math.abs(sx - bx) + Math.abs(sy - by) 
+        devices = new Set()
+        coverages = new Set()
+        positions.forEach(p => {
+            let [sx, sy, bx, by, d] = p
             if (sy === row) devices.add(sx)
             if (by === row) devices.add(bx)
             if (sy + d >= row && sy - d <= row) {
                 let diff = Math.abs(row - sy)
                 for (let i=0; i<d-diff+1; i++) {
-                    coverage.add(sx+i)
-                    coverage.add(sx-i)
+                    coverages.add(sx+i)
+                    coverages.add(sx-i)
                 }
             }
-        })
-        
-        // console.log(Math.min(...coverage), Math.max(...coverage), coverage.size)
-        return coverage.size - devices.size
+        })        
+        return coverages.size - devices.size
     }
     ans1 = calculateForRow(2000000)
+
+    // PART 2
+
+    function isValid(x,y,positions) {
+        positions.forEach(([sx, sy, bx, by, md]) => {
+            if (sy-md <= y && sy+md >= y) {
+                let diff = Math.abs(sy-y)
+                if (sx+diff-md <= x && sx-diff+md+1 >= x) return true
+            }
+        })
+        return false
+    }
+
+    let coor = 4000000 
+    // positions.forEach(([sx, sy, bx, by, md]) => {
+    //     let borderD = md+1
+    //     console.log("Sensor", sx, sy, md)
+    //     for (let dx=0; dx<borderD; dx++) {
+    //         let dy = borderD - dx
+    //         let edgePoints = [[sy+dy, sx+dx], [sy+dy, sx-dx], [sy-dy, sx+dx], [sy-dy, sx-dx]]
+    //         for (let i=0; i<edgePoints.length; i++) {
+    //             let [y,x] = edgePoints[i]
+    //             if (x < 0 || x > coor || y < 0 || y > coor) continue
+
+    //             if (!isValid(x,y,positions)) {
+    //                 console.log(x,y,x*coor+y)
+    //             }
+    //         }
+    //     }
+    // })
+
+    for (let y=0;y<coor; y++) {
+        for (let x=0;x<coor; x++) {
+            if (x % 1000000 === 0) console.log(y,x)
+            if (!isValid(x,y,positions)) {
+                console.log(x, y, x*coor+y)
+            }
+        }
+    }
 
     // Answers
     

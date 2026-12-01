@@ -56,7 +56,7 @@ try {
 
     // try info 
     // - first try:  brut force -> JavaScript heap out of memory
-    // - second try: BFS with all possibility -> take too much time 
+    // - second try: BFS with all possibility -> take too much times 
     // - third try:  embedded for (keep only best solution) with only the open valves -> ok
 
     function bestPressure(valve, time, openValves) {

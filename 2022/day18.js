@@ -4,11 +4,8 @@ try {
     const data = fs.readFileSync('day18.txt', 'UTF-8')
     const lines = data.split('\n')
 
-    let ans1 = 0
-    let ans2 = 0
-
-    let cubes = []
-    let adjacentCubes = []
+    
+    
     let acTimes = 0
     let ac = [
         [1, 0, 0],
@@ -19,6 +16,11 @@ try {
         [0, 0, -1],
     ]
 
+    // PART 1
+
+    let cubes = []
+    let adjacentCubes = []
+    
     lines.forEach((line) => {
         let [x, y, z] = line.split(',').map((i) => parseInt(i))
 
@@ -28,11 +30,11 @@ try {
             adjacentCubes.push(adjacentCube)
         }
     })
-
-    // PART 1
-    ans1 = adjacentCubes.filter((i) => !cubes.includes(i)).length
+    let ans1 = adjacentCubes.filter((i) => !cubes.includes(i)).length
 
     // PART 2
+
+    let ans2 = 0
 
     // TBD
 
