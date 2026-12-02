@@ -14,6 +14,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | ---: | --- | --- | --- | --- |
 | 1 | The First Migration · Fizz Buzz | Python | [code.golf](https://code.golf/fizz-buzz#python) | [day01](day01.fizzbuzz-code-golf.md) |
 | 2 | The Pneumatic Router · Collatz | C# | [code.golf](https://code.golf/collatz#c-sharp) | [day02](day02.collatz-code-golf.md) |
+| 3 | The Tower Stacker · Fibonacci | Java | [code.golf](https://code.golf/fibonacci#java) | [day03](day03.fibonacci-code-golf.md) |
 
 ### Jour 1 · The First Migration
 
@@ -22,3 +23,7 @@ Le tapis qui étiquette les colis a perdu son compteur. Chaque troisième colis 
 ### Jour 2 · The Pneumatic Router
 
 Le routeur de colis à tubes pneumatiques envoie les colis pairs dans la chute basse et les impairs dans la chute haute. Une vanne capricieuse renvoie tout au point de départ, et les colis tournent en rond dans les mêmes tuyaux. Le contrôleur des vannes est un lecteur de badges industriel qui ne parle que C#. La chute ne se libère que lorsque le compteur de routage atteint exactement un, et il faut le calculer avec le moins d’octets possible.
+
+### Jour 3 · The Tower Stacker
+
+Le robot empileur construit la tour de palettes du quai de chargement avec une seule règle : chaque nouvel étage contient autant de cartons que les deux étages du dessous réunis, en partant d’un carton puis d’un autre. Il tourne sur une très vieille JVM dont la licence a expiré pendant la migration. Elle fonctionne encore, mais refuse tout programme qui dépasse la limite d’octets collée dessus par Greta.
