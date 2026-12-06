@@ -17,6 +17,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 3 | The Tower Stacker · Fibonacci | Java | [code.golf](https://code.golf/fibonacci#java) | [day03](day03.fibonacci-code-golf.md) |
 | 4 | Quality Assurance · Happy Numbers | JavaScript | [code.golf](https://code.golf/happy-numbers#javascript) | [day04](day04.happy-numbers-code-golf.md) |
 | 5 | The Prime Sieve · Prime Numbers | PHP | [code.golf](https://code.golf/prime-numbers#php) | à venir |
+| 6 | The Clerk Who Read Aloud · Look and Say | Ruby | [code.golf](https://code.golf/look-and-say#ruby) | [day06](day06.look-and-say-code-golf.md) |
 
 ### Jour 1 · The First Migration
 
@@ -37,3 +38,7 @@ Le contrôle qualité est passé sur un tableau de bord dans le navigateur, car 
 ### Jour 5 · The Prime Sieve
 
 L’étage de peinture n’accepte que les boîtes dont le numéro de lot est premier. Le tamis qui garde cet étage est bouché par des confettis de l’année dernière, et quand Pip le nettoie, une petite clé en laiton tombe dans le bac. Elle porte un cachet postal et le mot BUNKER. Personne n’a commandé de clé. Greta la retourne deux fois et dit que le bunker n’a pas été ouvert depuis 1974, quand un elfe nommé Punch Card a perdu une dispute avec le comité et a tout scellé à l’intérieur. Le tamis doit pourtant refonctionner avant que quiconque aille quelque part. Le mélangeur de peinture exécute un script PHP que personne n’a touché depuis dix ans. Pip le nettoie, les nombres premiers passent, et la clé finit dans une poche.
+
+### Jour 6 · The Clerk Who Read Aloud
+
+L’employée de l’inventaire ne sait pas lire. Elle lit donc chaque ligne à voix haute et note ce qu’elle entend, et la ligne suivante est ce qu’elle vient de dire. L’équipe d’audit appelle ça une fonctionnalité, et ne travaille pas la nuit. Après la migration, Pip est envoyé recopier ses lignes, car l’EEPROM n’a de place que pour ce qui tient dedans. Plus bas dans la page, les lignes se mettent à former un numéro de rue, une rue, puis le mot MAILROOM. L’employée continue de lire, Pip continue d’écrire, et le script du jour est en Ruby. Les lignes disent que quelqu’un attend sous la salle du courrier depuis très longtemps.
