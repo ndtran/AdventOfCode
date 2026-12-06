@@ -16,6 +16,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 2 | The Pneumatic Router · Collatz | C# | [code.golf](https://code.golf/collatz#c-sharp) | [day02](day02.collatz-code-golf.md) |
 | 3 | The Tower Stacker · Fibonacci | Java | [code.golf](https://code.golf/fibonacci#java) | [day03](day03.fibonacci-code-golf.md) |
 | 4 | Quality Assurance · Happy Numbers | JavaScript | [code.golf](https://code.golf/happy-numbers#javascript) | [day04](day04.happy-numbers-code-golf.md) |
+| 5 | The Prime Sieve · Prime Numbers | PHP | [code.golf](https://code.golf/prime-numbers#php) | à venir |
 
 ### Jour 1 · The First Migration
 
@@ -32,3 +33,7 @@ Le robot empileur construit la tour de palettes du quai de chargement avec une s
 ### Jour 4 · Quality Assurance
 
 Le contrôle qualité est passé sur un tableau de bord dans le navigateur, car les scanners sont partis au bowling avec le reste. Le tableau de bord élève au carré chaque chiffre d’un numéro de lot, additionne les carrés, et recommence jusqu’à ce que le nombre se stabilise. Les lots qui se stabilisent sur un sont heureux et partent à l’expédition. Les autres retournent à la peinture, dans le même vert foncé que le sapin de la place. Le tableau de bord ne fait tourner que du JavaScript, et seulement avec les octets que l’EEPROM a déjà remboursés.
+
+### Jour 5 · The Prime Sieve
+
+L’étage de peinture n’accepte que les boîtes dont le numéro de lot est premier. Le tamis qui garde cet étage est bouché par des confettis de l’année dernière, et quand Pip le nettoie, une petite clé en laiton tombe dans le bac. Elle porte un cachet postal et le mot BUNKER. Personne n’a commandé de clé. Greta la retourne deux fois et dit que le bunker n’a pas été ouvert depuis 1974, quand un elfe nommé Punch Card a perdu une dispute avec le comité et a tout scellé à l’intérieur. Le tamis doit pourtant refonctionner avant que quiconque aille quelque part. Le mélangeur de peinture exécute un script PHP que personne n’a touché depuis dix ans. Pip le nettoie, les nombres premiers passent, et la clé finit dans une poche.
