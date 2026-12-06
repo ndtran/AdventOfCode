@@ -6,10 +6,11 @@ Le programme affiche tous les nombres premiers de 1 à 100, un par ligne. Il y e
 
 | Solution | Octets |
 | --- | ---: |
+| Fermat, `while` et `&~$i` | 46 |
 | Test de Fermat en base 2 avec `fmod` | 50 |
 | Division par essais | 55 |
 
-Dans les deux solutions, le saut de ligne est écrit directement dans la chaîne, entre les guillemets : il compte pour 1 octet, contre 2 pour `\n`. Avec `\n`, les versions font 51 et 56 octets.
+Dans toutes les solutions, le saut de ligne est écrit directement dans la chaîne, entre les guillemets : il compte pour 1 octet, contre 2 pour `\n`. Avec `\n`, elles font 47, 51 et 56 octets. La version à 46 octets n'a pas de `;` final (47 avec).
 
 ## Ce que code.golf propose en PHP
 
@@ -20,6 +21,24 @@ Relevé en exécutant du code sur code.golf :
 - **Shell :** `shell_exec` ne renvoie rien, donc aucune commande externe.
 - **Erreurs :** elles vont sur stderr. Un avertissement, par exemple pour une variable non initialisée, ne change pas la sortie.
 - **Pas de `<?php`.** Le code commence directement par les instructions.
+
+## 0. Fermat avec `while` et `&~$i` · 46 octets
+
+```php
+while(++$i<98)2-fmod(2**$i,$i)&~$i||print"$i
+"
+```
+
+C'est la même idée que la solution 1, avec deux économies :
+
+- **`while(++$i<98)`** remplace `for(;$n++<100;…);`. `$i` démarre à `null`, `++$i` le met à 1 puis le fait monter jusqu'à 97. Il n'y a pas de nombre premier entre 98 et 100, donc la borne peut être 98. Le corps de la boucle est l'expression elle-même, sans `;` vide ni 3ᵉ clause.
+- **`2-fmod(2**$i,$i)&~$i`** remplace `fmod(2**$n,$n)-2&&$n-2`. Le test `2-fmod(…)` vaut 0 pour tout premier impair. Le cas de 2 est traité par `&~$i`, 2 octets de moins que `&&$n-2` :
+  - `&` est évalué après `-` et avant `||`. L'opérande de gauche est un flottant entier, converti en entier.
+  - **i = 2** : `fmod(4,2)` vaut 0, donc `2-0` vaut 2. Or `2&~2` vaut 0 : le bit 1 de 2 est effacé par `~2`. Le test est faux, 2 est affiché.
+  - **i = 1** : `2-fmod(2,1)` vaut 2 et `~1` a le bit 1 à 1, donc `2&~1` vaut 2. Le test est vrai, 1 n'est pas affiché.
+  - **Premier impair** : `2-2` vaut 0, et `0&…` vaut 0 quel que soit `~$i`.
+  - **Composé** : le résultat est non nul. Je l'ai vérifié par exécution sur 1 à 100, pas démontré.
+- **Pas de `;` final.** Le code fait 46 octets, 47 avec `;`. Le classement code.golf affiche 46 pour ndtran, ce qui correspond.
 
 ## 1. Test de Fermat en base 2 · 50 octets
 
@@ -59,4 +78,4 @@ Cette version n'utilise aucune propriété arithmétique particulière.
 
 ## Tests
 
-Les deux solutions ont été exécutées sur code.golf, sans être connecté, donc rien n'a été enregistré sur le profil. Elles passent toutes les deux, en 50 et 55 octets. Le classement affiche 43 octets en tête pour PHP : je n'ai pas trouvé comment descendre sous 50.
+Les solutions à 50 et 55 octets ont été exécutées sur code.golf, sans être connecté, donc rien n'a été enregistré sur le profil. Elles passent. La version à 46 octets a été exécutée en local avec PHP 8.5.2 (avec `;` final) et affiche bien les 25 nombres premiers, mais pas sur code.golf. Le classement affiche 43 octets en tête pour PHP.
