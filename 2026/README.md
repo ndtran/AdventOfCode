@@ -18,6 +18,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 4 | Quality Assurance · Happy Numbers | JavaScript | [code.golf](https://code.golf/happy-numbers#javascript) | [day04](day04.happy-numbers-code-golf.md) |
 | 5 | The Prime Sieve · Prime Numbers | PHP | [code.golf](https://code.golf/prime-numbers#php) | [day05](day05.prime-numbers-code-golf.md) |
 | 6 | The Clerk Who Read Aloud · Look and Say | Ruby | [code.golf](https://code.golf/look-and-say#ruby) | [day06](day06.look-and-say-code-golf.md) |
+| 7 | Thirteen Letters · ROT13 | Go | [code.golf](https://code.golf/rot13#go) | à venir |
 
 ### Jour 1 · The First Migration
 
@@ -42,3 +43,7 @@ L’étage de peinture n’accepte que les boîtes dont le numéro de lot est pr
 ### Jour 6 · The Clerk Who Read Aloud
 
 L’employée de l’inventaire ne sait pas lire. Elle lit donc chaque ligne à voix haute et note ce qu’elle entend, et la ligne suivante est ce qu’elle vient de dire. L’équipe d’audit appelle ça une fonctionnalité, et ne travaille pas la nuit. Après la migration, Pip est envoyé recopier ses lignes, car l’EEPROM n’a de place que pour ce qui tient dedans. Plus bas dans la page, les lignes se mettent à former un numéro de rue, une rue, puis le mot MAILROOM. L’employée continue de lire, Pip continue d’écrire, et le script du jour est en Ruby. Les lignes disent que quelqu’un attend sous la salle du courrier depuis très longtemps.
+
+### Jour 7 · Thirteen Letters
+
+La salle du courrier garde quarante ans de lettres d’enfants, et chacune est décalée de treize places dans l’alphabet. Pip les remet à l’endroit à la main jusqu’à ce que la première soit lisible. Le sapin a besoin d’une étoile. La lettre suivante dit que l’étoile a été prise. La troisième s’arrête au milieu d’une phrase. Après 1974, les lettres deviennent des notes de service. Elles parlent du noyau de guidage descendu par l’escalier un mardi, et d’une porte dont la fente n’accepte que le code du jour, décalé de treize. La vieille roue de codage est au mur, et les notes sont en Go. Pip tourne la roue, et la fente s’allume pour la première fois depuis cinquante ans.
