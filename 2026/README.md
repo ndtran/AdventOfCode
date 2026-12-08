@@ -19,7 +19,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 5 | The Prime Sieve · Prime Numbers | PHP | [code.golf](https://code.golf/prime-numbers#php) | [day05](day05.prime-numbers-code-golf.md) |
 | 6 | The Clerk Who Read Aloud · Look and Say | Ruby | [code.golf](https://code.golf/look-and-say#ruby) | [day06](day06.look-and-say-code-golf.md) |
 | 7 | Thirteen Letters · ROT13 | Go | [code.golf](https://code.golf/rot13#go) | [day07](day07.rot13-code-golf.md) |
-| 8 | Dots and Dashes · Morse Encoder | Lua | [code.golf](https://code.golf/morse-encoder#lua) | à venir |
+| 8 | Dots and Dashes · Morse Encoder | Lua | [code.golf](https://code.golf/morse-encoder#lua) | [day08](day08.morse-encoder-code-golf.md) |
 
 ### Jour 1 · The First Migration
 
