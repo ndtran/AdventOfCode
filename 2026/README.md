@@ -19,6 +19,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 5 | The Prime Sieve · Prime Numbers | PHP | [code.golf](https://code.golf/prime-numbers#php) | [day05](day05.prime-numbers-code-golf.md) |
 | 6 | The Clerk Who Read Aloud · Look and Say | Ruby | [code.golf](https://code.golf/look-and-say#ruby) | [day06](day06.look-and-say-code-golf.md) |
 | 7 | Thirteen Letters · ROT13 | Go | [code.golf](https://code.golf/rot13#go) | [day07](day07.rot13-code-golf.md) |
+| 8 | Dots and Dashes · Morse Encoder | Lua | [code.golf](https://code.golf/morse-encoder#lua) | à venir |
 
 ### Jour 1 · The First Migration
 
@@ -47,3 +48,7 @@ L’employée de l’inventaire ne sait pas lire. Elle lit donc chaque ligne à 
 ### Jour 7 · Thirteen Letters
 
 La salle du courrier garde quarante ans de lettres d’enfants, et chacune est décalée de treize places dans l’alphabet. Pip les remet à l’endroit à la main jusqu’à ce que la première soit lisible. Le sapin a besoin d’une étoile. La lettre suivante dit que l’étoile a été prise. La troisième s’arrête au milieu d’une phrase. Après 1974, les lettres deviennent des notes de service. Elles parlent du noyau de guidage descendu par l’escalier un mardi, et d’une porte dont la fente n’accepte que le code du jour, décalé de treize. La vieille roue de codage est au mur, et les notes sont en Go. Pip tourne la roue, et la fente s’allume pour la première fois depuis cinquante ans.
+
+### Jour 8 · Dots and Dashes
+
+Sous la salle du courrier, un palier abrite un vieux télégraphe qui cliquette depuis la migration. Pip y tape la phrase, lettre après lettre. La réponse revient vite, en morse, et épelle `BRING THE LEDGER TO THE BUNKER`, puis le télégraphe se tait. La porte du bunker veut cette phrase encodée avant même de considérer la clé. Le télégraphe n’accepte que du Lua. Pip écrit l’encodeur avec le moins d’octets possible, et la lampe au-dessus du palier passe au vert.
