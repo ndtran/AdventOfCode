@@ -116,7 +116,7 @@ Les symboles sont rangés `IXCM` puis `VLD` : la case avance de 1 par rang au li
 
 ### 117 octets · décalage par le chiffre lui-même
 
-L’idée vient d’un lecteur : au lieu de retrancher la constante `' '` (4 octets), on retranche `c`, le caractère du chiffre déjà sous la main (2 octets). Chaque caractère de la table vaut alors son nombre `v` plus le code de son chiffre (`0`→`0`, `2`→`2`… voir la chaîne). Les valeurs de `v` ne changent pas : 0, 1, 7, 43, 31, 5, 11, 47, 263, 13.
+L’idée vient d’un lecteur : au lieu de retrancher la constante `' '` (4 octets), on retranche `c`, le caractère du chiffre déjà sous la main (2 octets). Chaque caractère de la table vaut alors son nombre `v` plus le code de son chiffre (chiffre 0 : `0` ; chiffre 1 : code 49 + 1, soit `2` ; chiffre 2 : 50 + 7, soit `9` ; etc.). Les valeurs de `v` ne changent pas : 0, 1, 7, 43, 31, 5, 11, 47, 263, 13.
 
 ### 119 octets · base 6, sans repère de fin
 
