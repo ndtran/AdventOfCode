@@ -21,6 +21,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 7 | Thirteen Letters · ROT13 | Go | [code.golf](https://code.golf/rot13#go) | [day07](day07.rot13-code-golf.md) |
 | 8 | Dots and Dashes · Morse Encoder | Lua | [code.golf](https://code.golf/morse-encoder#lua) | [day08](day08.morse-encoder-code-golf.md) |
 | 9 | The Oldest Ledger · Arabic to Roman | Kotlin | [code.golf](https://code.golf/arabic-to-roman#kotlin) | [day09](day09.arabic-to-roman-code-golf.md) |
+| 10 | Pictures from Children · Emojify | C++ | [code.golf](https://code.golf/emojify#cpp) | |
 
 ### Jour 1 · The First Migration
 
@@ -57,3 +58,7 @@ Sous la salle du courrier, un palier abrite un vieux télégraphe qui cliquette 
 ### Jour 9 · The Oldest Ledger
 
 Le bunker tient ses comptes comme en 1959. Le grand registre posé sur le pupitre de lecture est écrit en chiffres romains, chaque entrée, chaque compte de fusibles, chaque réparation de bouilloire. Le comité qui a scellé les lieux pensait que les chiffres latins étaient plus sûrs. Il avait tort, mais il était minutieux. Pip traduit les entrées une à une pendant que Greta tient la lampe. Tout est consigné jusqu’à une date précise, où l’encre s’arrête. L’entrée suivante, cinquante ans plus tard, est d’une autre main. Elle dit que le noyau est en sécurité et que la porte ne l’est pas. Le pupitre tourne sous Kotlin, pour des raisons que le registre n’explique pas. Pip convertit les chiffres avec le plus petit programme que le pupitre accepte, et la date manquante est la dernière chose qu’il affiche.
+
+### Jour 10 · Pictures from Children
+
+La dernière étagère de la salle du courrier ne contient pas de lettres. Des enfants y ont glissé des dessins à la place : un sapin, la place du village, et une étoile posée sur une forme haute et étroite. Pip épingle les dessins au mur et recopie la forme haute au dos du registre. Greta la reconnaît tout de suite : c’est le mât d’antenne du toit du bunker, dessiné par un enfant qui n’y est jamais descendu. L’épreuve est en C++, et il faut traduire des mots dans la même langue d’images que celle des enfants. Le mât est toujours debout, et quelqu’un l’entretient.
