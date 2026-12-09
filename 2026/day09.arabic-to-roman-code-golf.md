@@ -6,6 +6,7 @@ Le programme reçoit en arguments des nombres de 1 à 3999 en chiffres arabes. I
 
 | Solution | Octets |
 | --- | ---: |
+| Table décalée par le chiffre lui-même (`-c`), base 6 | 117 |
 | Base 6 sans repère de fin, saut de ligne dans la chaîne des symboles | 119 |
 | Base 5 avec repère de fin, `IXCMVLD` | 120 |
 | Saut de ligne dans la chaîne des symboles, base 3 | 122 |
@@ -23,10 +24,10 @@ Le programme reçoit en arguments des nombres de 1 à 3999 en chiffres arabes. I
 - Il y a 2 exécutions par soumission, chacune avec 2000 arguments.
 - Le score est le nombre d’octets UTF-8 : le `ħ` de la solution en coûte 2.
 
-## Solution · 119 octets
+## Solution · 117 octets
 
 ```kotlin
-for(s in args)(s+1).fold(s.length){k,c->var v=" !'K?%+Oħ-"[c-'0']-' ';while(v>0){print(" \nIXCMVLD"[k+v%6]);v/=6};k-1}
+for(s in args)(s+1).fold(s.length){k,c->var v="029^S:AfĿF"[c-'0']-c;while(v>0){print(" \nIXCMVLD"[k+v%6]);v/=6};k-1}
 ```
 
 Un nombre romain s’écrit chiffre décimal par chiffre, de gauche à droite. Chaque chiffre utilise trois symboles selon son rang : un petit, un du milieu et un grand.
@@ -56,7 +57,7 @@ La chaîne commence par deux caractères de plus, un espace puis un saut de lign
 
 ### Le motif d’un chiffre dans un seul caractère
 
-Chaque chiffre de 0 à 9 est un caractère de `" !'K?%+Oħ-"`. Son code moins 32 (le code de l’espace, écrit `' '`) donne un nombre `v` qui contient tout le motif en base 6 :
+Chaque chiffre de 0 à 9 est un caractère de `"029^S:AfĿF"`. Son code moins le code du chiffre lui-même (le `c` de la boucle, donc `-c`) donne un nombre `v` qui contient tout le motif en base 6 : donne un nombre `v` qui contient tout le motif en base 6 :
 
 - les chiffres de `v`, du poids faible au poids fort, sont les symboles dans l’ordre d’affichage ;
 - un symbole vaut `1` s’il est petit, `2` s’il est grand et `5` s’il est au milieu ;
@@ -71,7 +72,7 @@ Chaque chiffre de 0 à 9 est un caractère de `" !'K?%+Oħ-"`. Son code moins 32
 | 8 | milieu, petit ×3 | `1115` | 263 | `ħ` |
 | 9 | petit, grand | `21` | 13 | `-` |
 
-La boucle `while(v>0){print(…[k+v%6]);v/=6}` lit le dernier chiffre de `v` (`v%6`), affiche le symbole à la case `k+v%6`, puis jette ce chiffre. Pour le chiffre 0, `v` vaut déjà 0 et rien ne s’affiche. Le décalage de 32 garde le caractère du chiffre 0 imprimable (une espace plutôt que le caractère nul). Le chiffre 8 vaut 263 et son caractère `ħ` est le seul sur 2 octets.
+La boucle `while(v>0){print(…[k+v%6]);v/=6}` lit le dernier chiffre de `v` (`v%6`), affiche le symbole à la case `k+v%6`, puis jette ce chiffre. Pour le chiffre 0, `v` vaut déjà 0 et rien ne s’affiche. Retrancher `c` plutôt que `' '` coûte 2 octets de moins et garde les caractères de la table imprimables, puisque chacun est décalé du code de son propre chiffre. Le chiffre 8 vaut 263 et son caractère `Ŀ` est le seul sur 2 octets.
 
 Exemple : le chiffre 4 des unités de `14` arrive avec `k=1`. Son caractère est `?` (code 63), donc `v = 63-32 = 31`. Premier tour : `31%6 = 1`, on affiche la case `1+1 = 2`, soit `I`. Deuxième tour : `v = 5`, `5%6 = 5`, on affiche la case `1+5 = 6`, soit `V`. Il reste `v = 0` et la boucle s’arrête : `IV`.
 
@@ -113,6 +114,10 @@ Le `;println()` (10 octets) disparaît : un faux chiffre `5` (milieu) est ajout�
 
 Les symboles sont rangés `IXCM` puis `VLD` : la case avance de 1 par rang au lieu de 2. Le `fold` démarre alors à `s.length` (8 octets au lieu de 12) et le saut de ligne tombe en case 0. En contrepartie, les décalages valent 0, 1 et 4 : il faut la base 5, et trois caractères de la table passent sur 2 octets.
 
+### 117 octets · décalage par le chiffre lui-même
+
+L’idée vient d’un lecteur : au lieu de retrancher la constante `' '` (4 octets), on retranche `c`, le caractère du chiffre déjà sous la main (2 octets). Chaque caractère de la table vaut alors son nombre `v` plus le code de son chiffre (`0`→`0`, `2`→`2`… voir la chaîne). Les valeurs de `v` ne changent pas : 0, 1, 7, 43, 31, 5, 11, 47, 263, 13.
+
 ### 119 octets · base 6, sans repère de fin
 
 Un espace de tête dans la chaîne des symboles porte les décalages à 1, 2 et 5, tous non nuls. Le repère de fin devient inutile : un seul caractère de la table, celui du chiffre 8, reste sur 2 octets au lieu de trois.
@@ -139,4 +144,4 @@ Un espace de tête dans la chaîne des symboles porte les décalages à 1, 2 et 
 
 ## Tests
 
-La version 119 a été exécutée sur l’environnement Kotlin de code.golf, avec le bouton de test du site depuis le navigateur du panneau, sans enregistrement au classement. Elle a passé les 2 exécutions officielles de 2000 arguments chacune. Son codage et la chaîne des symboles ont de plus été reproduits en JavaScript et comparé à un algorithme glouton classique pour tous les nombres de 1 à 3999, sans aucune différence.
+La version 117 a été exécutée sur l’environnement Kotlin de code.golf, avec le bouton de test du site depuis le navigateur du panneau, sans enregistrement au classement. Elle a passé les 2 exécutions officielles de 2000 arguments chacune. Son codage et la chaîne des symboles ont de plus été reproduits en JavaScript et comparé à un algorithme glouton classique pour tous les nombres de 1 à 3999, sans aucune différence.
