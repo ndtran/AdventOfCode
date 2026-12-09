@@ -20,6 +20,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 6 | The Clerk Who Read Aloud · Look and Say | Ruby | [code.golf](https://code.golf/look-and-say#ruby) | [day06](day06.look-and-say-code-golf.md) |
 | 7 | Thirteen Letters · ROT13 | Go | [code.golf](https://code.golf/rot13#go) | [day07](day07.rot13-code-golf.md) |
 | 8 | Dots and Dashes · Morse Encoder | Lua | [code.golf](https://code.golf/morse-encoder#lua) | [day08](day08.morse-encoder-code-golf.md) |
+| 9 | The Oldest Ledger · Arabic to Roman | Kotlin | [code.golf](https://code.golf/arabic-to-roman#kotlin) | |
 
 ### Jour 1 · The First Migration
 
@@ -52,3 +53,7 @@ La salle du courrier garde quarante ans de lettres d’enfants, et chacune est d
 ### Jour 8 · Dots and Dashes
 
 Sous la salle du courrier, un palier abrite un vieux télégraphe qui cliquette depuis la migration. Pip y tape la phrase, lettre après lettre. La réponse revient vite, en morse, et épelle `BRING THE LEDGER TO THE BUNKER`, puis le télégraphe se tait. La porte du bunker veut cette phrase encodée avant même de considérer la clé. Le télégraphe n’accepte que du Lua. Pip écrit l’encodeur avec le moins d’octets possible, et la lampe au-dessus du palier passe au vert.
+
+### Jour 9 · The Oldest Ledger
+
+Le bunker tient ses comptes comme en 1959. Le grand registre posé sur le pupitre de lecture est écrit en chiffres romains, chaque entrée, chaque compte de fusibles, chaque réparation de bouilloire. Le comité qui a scellé les lieux pensait que les chiffres latins étaient plus sûrs. Il avait tort, mais il était minutieux. Pip traduit les entrées une à une pendant que Greta tient la lampe. Tout est consigné jusqu’à une date précise, où l’encre s’arrête. L’entrée suivante, cinquante ans plus tard, est d’une autre main. Elle dit que le noyau est en sécurité et que la porte ne l’est pas. Le pupitre tourne sous Kotlin, pour des raisons que le registre n’explique pas. Pip convertit les chiffres avec le plus petit programme que le pupitre accepte, et la date manquante est la dernière chose qu’il affiche.
