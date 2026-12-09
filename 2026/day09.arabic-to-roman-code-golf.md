@@ -6,6 +6,7 @@ Le programme reçoit en arguments des nombres de 1 à 3999 en chiffres arabes. I
 
 | Solution | Octets |
 | --- | ---: |
+| Table lue comme un nombre décimal, indice `k+d-g` | 116 |
 | Table décalée par le chiffre lui-même (`-c`), base 6 | 117 |
 | Base 6 sans repère de fin, saut de ligne dans la chaîne des symboles | 119 |
 | Base 5 avec repère de fin, `IXCMVLD` | 120 |
@@ -22,13 +23,15 @@ Le programme reçoit en arguments des nombres de 1 à 3999 en chiffres arabes. I
 - Le code est exécuté comme un **script Kotlin** (`script.kts`), pas comme un programme. Une `fun main` serait définie mais jamais appelée : les instructions s’écrivent directement et les arguments sont dans `args`.
 - Un script affiche la valeur de sa **dernière expression**. Finir par `args.map{…}` imprime donc `[kotlin.Unit, …]` à la suite de la sortie, et le test échoue. Une boucle `for` est une instruction : elle n’affiche rien de plus.
 - Il y a 2 exécutions par soumission, chacune avec 2000 arguments.
-- Le score est le nombre d’octets UTF-8 : le `ħ` de la solution en coûte 2.
+- Le score est le nombre d’octets UTF-8 : les caractères de la table de la solution coûtent 1, 2 ou 3 octets.
 
-## Solution · 117 octets
+## Solution · 116 octets
 
 ```kotlin
-for(s in args)(s+1).fold(s.length){k,c->var v="029^S:AfĿF"[c-'0']-c;while(v>0){print(" \nIXCMVLD"[k+v%6]);v/=6};k-1}
+for(s in args)(s+1).fold(s.length){k,c->"${"10ը4֘㩠ÿ"[c-'0']-c}".drop(1).map{print("\nIXCMVLD"[c-it+k])};k-1}
 ```
+
+Le fichier contient trois caractères de contrôle invisibles dans la table (U+001C deux fois, U+000C une fois). Ils comptent chacun 1 octet. Si on copie le code depuis un éditeur ou un navigateur qui les supprime, le programme plante : le plus sûr est de le prendre dans le fichier ou de le recopier avec les séquences `\u001c` et `\u000c` pour tester.
 
 Un nombre romain s’écrit chiffre décimal par chiffre, de gauche à droite. Chaque chiffre utilise trois symboles selon son rang : un petit, un du milieu et un grand.
 
@@ -39,46 +42,46 @@ Un nombre romain s’écrit chiffre décimal par chiffre, de gauche à droite. C
 | Centaines | `C` | `D` | `M` |
 | Milliers | `M` | | |
 
-### Les symboles dans `" \nIXCMVLD"`
+### Les symboles dans `"\nIXCMVLD"`
 
-Le grand symbole d’un rang est le petit symbole du rang suivant. Les petits symboles `I X C M` se suivent donc dans la chaîne, d’une case par rang, et les symboles du milieu `V L D` viennent après. Pour le rang `r` (1 pour les unités, 4 pour les milliers), à partir de la case 1 :
+Le grand symbole d’un rang est le petit symbole du rang suivant. Les petits symboles `I X C M` se suivent donc dans la chaîne, d’une case par rang, et les symboles du milieu `V L D` viennent après. Le saut de ligne est en case 0, `I` en case 1. Pour un chiffre de rang `k` (1 pour les unités, 4 pour les milliers), les symboles sont aux cases suivantes :
 
-| Symbole | Case dans `IXCMVLD` | Décalage depuis la case `r` |
+| Symbole | Case | Décalage depuis `k` |
 | --- | --- | --- |
-| Petit | `r` | 0 |
-| Grand | `r+1` | 1 |
-| Milieu | `r+4` | 4 |
-
-La chaîne commence par deux caractères de plus, un espace puis un saut de ligne : on y revient plus bas. Leurs cases 0 et 1 décalent tout d’une case, donc les décalages réels sont 1 (petit), 2 (grand) et 5 (milieu).
+| Petit | `k` | 0 |
+| Grand | `k+1` | 1 |
+| Milieu | `k+4` | 4 |
 
 ### Le rang
 
 `(s+1).fold(s.length){k,c->…;k-1}` parcourt les chiffres `c` de gauche à droite avec un compteur `k`. Il vaut le nombre de chiffres restants : 4 pour le premier chiffre d’un nombre à 4 chiffres, puis 3, 2, 1. Le fold renvoie `k-1` pour passer au chiffre suivant.
 
-### Le motif d’un chiffre dans un seul caractère
+### Le motif d’un chiffre : un caractère, lu comme un nombre décimal
 
-Chaque chiffre de 0 à 9 est un caractère de `"029^S:AfĿF"`. Son code moins le code du chiffre lui-même (le `c` de la boucle, donc `-c`) donne un nombre `v` qui contient tout le motif en base 6 : donne un nombre `v` qui contient tout le motif en base 6 :
+C’est le gain de cette version, et l’idée de départ vient d’un lecteur. Chaque chiffre `d` de 0 à 9 est un caractère de la table. On calcule `table[c-'0']-c`, soit le code du caractère moins le code du chiffre : un entier `N`, que `"${…}"` transforme en texte décimal. On jette son premier caractère avec `.drop(1)` : c’est soit le `-` d’un nombre négatif, soit un `1` de tête qui protège les zéros. Il reste une suite de chiffres, un par symbole à afficher, dans l’ordre d’affichage.
 
-- les chiffres de `v`, du poids faible au poids fort, sont les symboles dans l’ordre d’affichage ;
-- un symbole vaut `1` s’il est petit, `2` s’il est grand et `5` s’il est au milieu ;
-- aucun chiffre ne vaut 0, donc le nombre s’épuise exactement à la fin du motif : pas besoin de repère de fin.
+Pour chaque chiffre `g` de cette suite, l’indice affiché est `c-it+k`. `c` et `it` sont deux caractères-chiffres, et la différence de deux caractères est un entier : `c-it` vaut `d-g`. L’indice est donc `k+d-g`, et pour viser le décalage `o` d’un symbole (0, 1 ou 4) il faut `g = d-o`.
 
-| Chiffre | Motif | `v` en base 6 | `v` | Caractère |
-| ---: | --- | --- | ---: | --- |
-| 0 | (vide) | | 0 | ` ` |
-| 1 | petit | `1` | 1 | `!` |
-| 4 | petit, milieu | `51` | 31 | `?` |
-| 5 | milieu | `5` | 5 | `%` |
-| 8 | milieu, petit ×3 | `1115` | 263 | `ħ` |
-| 9 | petit, grand | `21` | 13 | `-` |
+| Chiffre `d` | Symboles | Décalages | Chiffres `g=d-o` | `N` | Caractère (code `N+48+d`) |
+| ---: | --- | --- | --- | ---: | --- |
+| 0 | (vide) | | (rien) | 1 | `1` |
+| 1 | petit | 0 | `1` | -1 | `0` |
+| 2 | petit ×2 | 0, 0 | `22` | -22 | U+001C |
+| 3 | petit ×3 | 0, 0, 0 | `333` | 1333 | `ը` (2 octets) |
+| 4 | petit, milieu | 0, 4 | `40` | -40 | U+000C |
+| 5 | milieu | 4 | `1` | -1 | `4` |
+| 6 | milieu, petit | 4, 0 | `26` | -26 | U+001C |
+| 7 | milieu, petit ×2 | 4, 0, 0 | `377` | 1377 | `֘` (2 octets) |
+| 8 | milieu, petit ×3 | 4, 0, 0, 0 | `4888` | 14888 | `㩠` (3 octets) |
+| 9 | petit, grand | 0, 1 | `98` | 198 | `ÿ` (2 octets) |
 
-La boucle `while(v>0){print(…[k+v%6]);v/=6}` lit le dernier chiffre de `v` (`v%6`), affiche le symbole à la case `k+v%6`, puis jette ce chiffre. Pour le chiffre 0, `v` vaut déjà 0 et rien ne s’affiche. Retrancher `c` plutôt que `' '` coûte 2 octets de moins et garde les caractères de la table imprimables, puisque chacun est décalé du code de son propre chiffre. Le chiffre 8 vaut 263 et son caractère `Ŀ` est le seul sur 2 octets.
+Un `N` négatif est utilisé dès que le caractère existe (code au moins 0) : le `-` sert alors de caractère jeté, et la table reste sur 1 octet. Sinon on écrit `N` positif avec un `1` de tête, ce qui donne un caractère plus loin dans Unicode.
 
-Exemple : le chiffre 4 des unités de `14` arrive avec `k=1`. Son caractère est `?` (code 63), donc `v = 63-32 = 31`. Premier tour : `31%6 = 1`, on affiche la case `1+1 = 2`, soit `I`. Deuxième tour : `v = 5`, `5%6 = 5`, on affiche la case `1+5 = 6`, soit `V`. Il reste `v = 0` et la boucle s’arrête : `IV`.
+Exemple : le chiffre 4 des unités de `14` arrive avec `k=1`. Son caractère est U+000C (code 12), le chiffre `c` est `4` (code 52) : `N = 12-52 = -40`, le texte `"-40"` devient `"40"`. Premier chiffre `4` : `c-it = 52-52 = 0`, case `0+1 = 1`, soit `I`. Deuxième chiffre `0` : `52-48 = 4`, case `4+1 = 5`, soit `V`. Résultat : `IV`.
 
 ### Le saut de ligne
 
-Le saut de ligne n’est pas un `println()` : on ajoute un faux chiffre à la fin du nombre (`s+1`) et la chaîne de symboles contient `\n` à la case 1. Après le dernier vrai chiffre, `k` vaut 0. Le faux chiffre `1` est un petit symbole, de décalage 1 : il affiche la case `0+1`, soit le saut de ligne. La case 0 ne sert à rien : c’est l’espace de tête, qui évite de retrancher 1 à chaque calcul de case. La boucle `for` n’a plus besoin d’accolades ni de `;println()`.
+Le saut de ligne n’est pas un `println()` : on ajoute un faux chiffre à la fin du nombre (`s+1`) et la chaîne de symboles contient `\n` à la case 0. Après le dernier vrai chiffre, `k` vaut 0. Le faux chiffre `1` est un petit symbole, de décalage 0 : il affiche la case `0+0`, soit le saut de ligne. La boucle `for` n’a plus besoin d’accolades ni de `;println()`.
 
 ## Les étapes
 
@@ -118,6 +121,10 @@ Les symboles sont rangés `IXCM` puis `VLD` : la case avance de 1 par rang au li
 
 L’idée vient d’un lecteur : au lieu de retrancher la constante `' '` (4 octets), on retranche `c`, le caractère du chiffre déjà sous la main (2 octets). Chaque caractère de la table vaut alors son nombre `v` plus le code de son chiffre (chiffre 0 : `0` ; chiffre 1 : code 49 + 1, soit `2` ; chiffre 2 : 50 + 7, soit `9` ; etc.). Les valeurs de `v` ne changent pas : 0, 1, 7, 43, 31, 5, 11, 47, 263, 13.
 
+### 116 octets · la table lue comme un nombre décimal
+
+Au lieu d’extraire les chiffres de `v` en base 6 avec `while(v>0){…;v%6;v/=6}`, on lit les chiffres du texte décimal de `N`. Le `var v`, la boucle `while` et la division disparaissent, et le chiffre `c` sert de décalage dans l’indice : plus de base, plus de décalage de 1, plus d’espace de tête dans la chaîne des symboles (8 caractères au lieu de 9). Un chiffre 0 au milieu du texte est permis, car le premier caractère est jeté de toute façon. Idée apportée par un lecteur.
+
 ### 119 octets · base 6, sans repère de fin
 
 Un espace de tête dans la chaîne des symboles porte les décalages à 1, 2 et 5, tous non nuls. Le repère de fin devient inutile : un seul caractère de la table, celui du chiffre 8, reste sur 2 octets au lieu de trois.
@@ -130,7 +137,7 @@ Un espace de tête dans la chaîne des symboles porte les décalages à 1, 2 et 
 - **Rang par `padStart(4,'0')`** : le remplissage coûte 16 octets contre 8 pour `s.length`.
 - **Pas de 2 par rang (`IVXLCDM`) avec le saut de ligne dans la chaîne** : tous les caractères de la table tiennent sur 1 octet (base 4), mais la chaîne et le départ du `fold` coûtent 2 octets de plus. 121 octets, calculé, non testé.
 - **Indice négatif** (`v` négatif, `v%6` négatif) pour éviter l’espace de tête : il faut `s.length+1` au départ, plus cher que l’espace.
-- **Table directement en codes bruts** (caractères de contrôle, sans le `-' '`) : 4 octets de moins sur le papier, mais les caractères de contrôle ne se copient pas de façon fiable dans l’éditeur. Non testé.
+- **`for(;v>0;v/=6)`** : Kotlin n’a pas de `for` à la C (erreur de syntaxe).
 - **Une seule boucle sur tous les arguments** (séparateur au lieu de `for`) : le rang d’un chiffre dépend du nombre de chiffres qui le suivent, donc de la longueur du nombre.
 - **Motif par arithmétique** (`d%5`, `d/5`, `repeat`) : plus long que le caractère unique.
 - **Chaîne de `replace` sur `"I".repeat(n)`** (`IIIII`→`V`, `IIII`→`IV`, `VIV`→`IX`, etc.) : estimée à plus de 160 octets, non mesurée.
@@ -144,4 +151,4 @@ Un espace de tête dans la chaîne des symboles porte les décalages à 1, 2 et 
 
 ## Tests
 
-La version 117 a été exécutée sur l’environnement Kotlin de code.golf, avec le bouton de test du site depuis le navigateur du panneau, sans enregistrement au classement. Elle a passé les 2 exécutions officielles de 2000 arguments chacune. Son codage et la chaîne des symboles ont de plus été reproduits en JavaScript et comparé à un algorithme glouton classique pour tous les nombres de 1 à 3999, sans aucune différence.
+La version 116 a été exécutée sur l’environnement Kotlin de code.golf, avec le bouton de test du site depuis le navigateur du panneau, sans enregistrement au classement. Elle a passé les 2 exécutions officielles de 2000 arguments chacune. Son codage (table et chaîne des symboles) a de plus été reproduit en Python et comparé à un algorithme glouton classique pour tous les nombres de 1 à 3999, sans aucune différence.
