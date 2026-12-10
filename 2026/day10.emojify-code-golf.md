@@ -6,6 +6,7 @@ Le programme reçoit en arguments des émoticônes ASCII (`:-D`, `X-P`, `}:-(`, 
 
 | Solution | Octets |
 | --- | ---: |
+| Hachage `c*87u^ch` depuis 55, `%33u`, table décalée de 33 | 165 |
 | Hachage `(c+ch)*14829`, table `char16_t` de 31 cases, `c` réutilisé | 171 |
 | Même idée, boucle `for` à accolades, variable `t` | 182 |
 | Hachage `h*71144+ch` en `unsigned`, table de 31 cases | 187 |
@@ -18,13 +19,13 @@ Le programme reçoit en arguments des émoticônes ASCII (`:-D`, `X-P`, `}:-(`, 
 - Il y a 3 exécutions par soumission : les 25 émoticônes en ordre aléatoire, puis deux moitiés (12 et 13). Chaque émoticône apparaît une fois.
 - `":-"` est une émoticône à part entière (😶), de 2 caractères. Lire `p[3]` pour elle sortirait de la chaîne : le hachage parcourt donc les chaînes jusqu’au zéro final.
 
-## Solution · 171 octets
+## Solution · 165 octets
 
 ```cpp
-int main(int c,char**v){for(;*++v;c=u"AbA]aOHWA勵łIAŁPUSAG[v\\nN@sFE౐AB"[c>>9&31],__builtin_printf("\xF0\x9F%c%c\n",c/256+152,c+64))for(c=0;**v;)c=(c+*(*v)++)*14829;}
+int main(int c,char**v){for(;*++v;c=u"A/O4<>A=)怒A#C*&W61'AB(ఱT!AAĢģ80"[c%33u],__builtin_printf("\360\237%c%c\n",c/256+152,c+95))for(c=55;**v;)c=c*87u^*(*v)++;}
 ```
 
-Les caractères de la table sont à copier tels quels : quatre sont hors ASCII (`U+F97F`, `U+0142`, `U+0141`, `U+0C50`, soit 3, 2, 2 et 3 octets) et la barre oblique inverse est doublée (`\\`).
+Les caractères de la table sont à copier tels quels : quatre sont hors ASCII (`U+F960`, `U+0C31`, `U+0122`, `U+0123`, soit 3, 3, 2 et 2 octets) et le premier est un idéogramme de compatibilité. Attention : beaucoup d’éditeurs et de presse-papiers le normalisent en `U+6012` (`怒`, même dessin), et le programme affiche alors un mauvais emoji pour `}:-(` une fois sur deux. Le plus sûr est de le recopier avec `\uf960` pour tester. Les barres obliques inverses de `\360\237` sont des octaux, aussi courts que `\xF0\x9F`.
 
 ### L’idée
 
@@ -37,21 +38,21 @@ Un emoji de ce jeu est le code point `U+1F600` plus un petit décalage `o`. Son 
 | 🤐 | `:-#` | 784 | `0xA4` |
 | 👿 | `}:-(` | −385 | `0x91` |
 
-Le programme calcule donc `b3` et `b4` à partir d’un seul nombre `t` lu dans une table, avec `t = 256·m + 64 + l`, où `l = o&63` et `m = (o>>6)&255`.
+Le programme calcule donc `b3` et `b4` à partir d’un seul nombre `t` lu dans une table, avec `t = 256·m + 33 + l`, où `l = o&63` et `m = (o>>6)&255`.
 
-- `b4 = c+64` : `t` vaut `64+l` modulo 256, donc `t+64` vaut `128+l`. `%c` ne garde que l’octet bas, la partie `256·m` disparaît.
+- `b4 = c+95` : `t` vaut `33+l` modulo 256, donc `t+95` vaut `128+l`. `%c` ne garde que l’octet bas, la partie `256·m` disparaît.
 - `b3 = c/256+152` : on retrouve `m`, et `152 = 0x98`. Pour 👿, `m = 249` et `249+152 = 401`, dont l’octet bas est `0x91` : le décalage négatif passe sans cas particulier, grâce à la troncature de `%c`.
-- La table est une chaîne `u"…"` de `char16_t` : les 21 cas courants sont de l’ASCII (1 octet), les quatre autres coûtent 2 ou 3 octets dans le fichier.
+- La table est une chaîne `u"…"` de `char16_t` : les 21 cas courants sont de l’ASCII (1 octet, de `!` à `W`, sans barre oblique inverse), les quatre autres coûtent 2 ou 3 octets dans le fichier.
 
 ### Le hachage
 
-`for(c=0;**v;)c=(c+*(*v)++)*14829;` parcourt l’argument en consommant le pointeur lui-même (`*(*v)++`, donc pas de variable `p`) et calcule `h = (h+ch)*14829` sur un `int` qui déborde. L’indice est `c>>9&31` : 5 bits, soit 32 cases, la dernière inutilisée, donc 31 caractères dans la table. Les 25 émoticônes tombent dans 25 cases distinctes ; les 6 autres cases sont remplies par `A`.
+`for(c=55;**v;)c=c*87u^*(*v)++;` parcourt l’argument en consommant le pointeur lui-même (`*(*v)++`, donc pas de variable `p`) et calcule `h = h*87 ^ ch`, en partant de 55. Le `u` de `87u` rend le calcul non signé : `c` repasse en `int` à l’affectation, mais l’indice `c%33u` est lui aussi non signé, donc jamais négatif. Pas de décalage ni de masque : un simple modulo 33.
 
-La constante `14829` et le décalage `9` viennent d’une recherche exhaustive en C sur les multiplicateurs jusqu’à 20 millions, avec le coût total `chiffres de K + longueur de table`. C’est le meilleur compromis trouvé : 5 chiffres pour 31 cases.
+Les 25 émoticônes tombent dans 25 cases distinctes parmi 33 ; la plus haute est la 30, donc la table fait 31 caractères et les 6 cases libres sont remplies par `A`. La forme `h*K^ch` avec un départ et un modulo libres a trois constantes à régler (87, 55 et 33) : c’est ce qui permet une constante à 2 chiffres au lieu de 5, et le modulo non signé remplace `>>9&31`.
 
 ### Réutiliser `c`
 
-`c` (le nombre d’arguments, devenu inutile) sert à tout : accumulateur du hachage, puis valeur `t` lue dans la table. Il est remis à zéro au début de chaque hachage, sinon la première émoticône verrait `argc` et les suivantes l’ancienne valeur de la table. Les deux dernières étapes sont dans la troisième partie du `for` extérieur : `c=u"…"[c>>9&31]` puis `__builtin_printf`. Cela évite les accolades et le `int t=` de la version 182.
+`c` (le nombre d’arguments, devenu inutile) sert à tout : accumulateur du hachage, puis valeur `t` lue dans la table. Il est remis à 55 au début de chaque hachage, sinon la première émoticône verrait `argc` et les suivantes l’ancienne valeur de la table. Les deux dernières étapes sont dans la troisième partie du `for` extérieur : `c=u"…"[c%33u]` puis `__builtin_printf`. Cela évite les accolades et le `int t=` de la version 182.
 
 ## Les étapes
 
@@ -70,10 +71,14 @@ La constante `14829` et le décalage `9` viennent d’une recherche exhaustive e
 - Hachage `(c+ch)*14829` et décalage 9 : 31 cases pour 5 chiffres, au lieu de 32 cases et `61229`.
 - Table à base `64+l`, pour que `b4` soit `c+64` (4 octets) au lieu de `c%64+128` (8), au prix de `b3 = c/256+152` (9 octets au lieu de 8).
 
+### 165 octets · constante à 2 chiffres et modulo non signé
+
+Version apportée par un lecteur, d’après la 171 : le hachage `(c+ch)*14829` devient `c*87u^ch` avec départ à 55, et `c>>9&31` devient `c%33u`. La table passe de la base 64 à la base 33 (`b4 = c+95`) pour que les 21 caractères courants restent sans barre oblique inverse. `\xF0\x9F` devient `\360\237`, de même longueur.
+
 ## Pistes écartées
 
 - **Hachage linéaire `(a·x + b·y + c·z + d·w) % M`** sur les quatre premiers caractères : aucun parfait jusqu’à `M=34`.
-- **Hachage polynomial `h*K+c` avec `%M`** : au mieux 31 cases, avec `K=71144`.
+- **Hachage polynomial `h*K+c` avec `%M`** : au mieux 31 cases, avec `K=71144` (sans départ ni modulo libres).
 - **Sommes ou xor de carrés des caractères**, qui ne dépendent pas de l’ordre : aucun hachage parfait dans 32 cases pour `K` jusqu’à 3 millions.
 - **Dictionnaire `valeur+clé` dans une chaîne, avec `strstr`** : environ 106 caractères.
 - **`setlocale` puis `%lc`** : il faut `#include<locale.h>` et l’appel, environ 20 octets de plus.
@@ -83,8 +88,8 @@ La constante `14829` et le décalage `9` viennent d’une recherche exhaustive e
 ## Limites
 
 - Le programme suppose que les arguments sont exactement les 25 émoticônes de l’énoncé : une autre chaîne tombe dans une case quelconque de la table et affiche un emoji faux.
-- Le record du classement est de 142 octets : cette version n’y arrive pas, il manque une astuce sur le hachage ou sur l’écriture de l’UTF-8.
+- Le record du classement est de 142 octets : la 165 n’y arrive pas, il manque une astuce sur le hachage ou sur l’écriture de l’UTF-8.
 
 ## Tests
 
-La version 171 a été exécutée sur l’environnement C++ de code.golf, avec le bouton de test du site depuis le navigateur du panneau, sans enregistrement au classement. Elle a passé les 3 exécutions officielles. Elle a aussi été compilée avec clang en local et comparée à la table des 25 emoji sur 200 tirages aléatoires d’arguments, sans aucune différence.
+La version 165 a été exécutée sur l’environnement C++ de code.golf, avec le bouton de test du site depuis le navigateur du panneau, sans enregistrement au classement. Elle a passé les 3 exécutions officielles, à chacun de 6 envois successifs (ordres d’arguments différents). Elle a aussi été compilée avec clang en local et comparée à la table des 25 emoji sur 200 tirages aléatoires d’arguments, sans aucune différence.
