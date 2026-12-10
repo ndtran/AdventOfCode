@@ -6,6 +6,7 @@ Le programme reçoit en arguments des émoticônes ASCII (`:-D`, `X-P`, `}:-(`, 
 
 | Solution | Octets |
 | --- | ---: |
+| Lecture de 4 octets en `int`, `%669435%31`, `:-` à part | 159 |
 | Hachage `c*87u^ch` depuis 55, `%33u`, table décalée de 33 | 165 |
 | Hachage `(c+ch)*14829`, table `char16_t` de 31 cases, `c` réutilisé | 171 |
 | Même idée, boucle `for` à accolades, variable `t` | 182 |
@@ -19,13 +20,17 @@ Le programme reçoit en arguments des émoticônes ASCII (`:-D`, `X-P`, `}:-(`, 
 - Il y a 3 exécutions par soumission : les 25 émoticônes en ordre aléatoire, puis deux moitiés (12 et 13). Chaque émoticône apparaît une fois.
 - `":-"` est une émoticône à part entière (😶), de 2 caractères. Lire `p[3]` pour elle sortirait de la chaîne : le hachage parcourt donc les chaînes jusqu’au zéro final.
 
-## Solution · 165 octets
+## Solution · 159 octets
 
 ```cpp
-int main(int c,char**v){for(;*++v;c=u"A/O4<>A=)怒A#C*&W61'AB(ఱT!AAĢģ80"[c%33u],__builtin_printf("\360\237%c%c\n",c/256+152,c+95))for(c=55;**v;)c=c*87u^*(*v)++;}
+int main(int c,char**v){while(*++v)c=u"CĢ怒Wa(&aa461'ģ*80B#a)/ఱaT!O><="[v[0][2]?*(int*)*v%669435%31:3],__builtin_printf("\360\237%c%c\n",c/256+152,c+95);}
 ```
 
-Les caractères de la table sont à copier tels quels : quatre sont hors ASCII (`U+F960`, `U+0C31`, `U+0122`, `U+0123`, soit 3, 3, 2 et 2 octets) et le premier est un idéogramme de compatibilité. Attention : beaucoup d’éditeurs et de presse-papiers le normalisent en `U+6012` (`怒`, même dessin), et le programme affiche alors un mauvais emoji pour `}:-(` une fois sur deux. Le plus sûr est de le recopier avec `\uf960` pour tester. Les barres obliques inverses de `\360\237` sont des octaux, aussi courts que `\xF0\x9F`.
+Même table et même affichage que la 165 (`b4 = c+95`, `b3 = c/256+152`), mais la table est rangée dans un autre ordre, car le hachage change. Le 3ᵉ caractère de la table est `U+F960` (idéogramme de compatibilité) : un collage le normalise en `U+6012` et l’emoji de `}:-(` devient faux. Les autres caractères hors ASCII sont `U+0122`, `U+0123` et `U+0C31`.
+
+### Le hachage de la 159
+
+`*(int*)*v` lit les 4 premiers octets de l’argument comme un entier. Les chaînes de 3 caractères ont un zéro en 4ᵉ octet, celles de 4 caractères ont leurs 4 octets : tout est déterministe. Seule `:-` (2 caractères) lirait un octet hors de sa chaîne : `v[0][2]?…:3` l’écarte, son indice est fixé à 3. Pour les 24 autres, `%669435%31` donne 24 cases distinctes, et la table fait 30 caractères. Plus de boucle de hachage ni de `for` imbriqué : un `while` suffit.
 
 ### L’idée
 
@@ -75,6 +80,10 @@ Les 25 émoticônes tombent dans 25 cases distinctes parmi 33 ; la plus haute es
 
 Version apportée par un lecteur, d’après la 171 : le hachage `(c+ch)*14829` devient `c*87u^ch` avec départ à 55, et `c>>9&31` devient `c%33u`. La table passe de la base 64 à la base 33 (`b4 = c+95`) pour que les 21 caractères courants restent sans barre oblique inverse. `\xF0\x9F` devient `\360\237`, de même longueur.
 
+### 159 octets · lecture d’un `int` à la place de la boucle
+
+Version apportée par un lecteur, d’après la 165. La boucle `for(c=55;**v;)c=c*87u^*(*v)++` (30 octets) est remplacée par `*(int*)*v%669435%31`, avec `:-` traité à part. L’ancienne piste « lire 4 octets en `int` » était écartée à tort : il suffisait d’exclure la chaîne de 2 caractères.
+
 ## Pistes écartées
 
 - **Hachage linéaire `(a·x + b·y + c·z + d·w) % M`** sur les quatre premiers caractères : aucun parfait jusqu’à `M=34`.
@@ -83,13 +92,12 @@ Version apportée par un lecteur, d’après la 171 : le hachage `(c+ch)*14829` 
 - **Dictionnaire `valeur+clé` dans une chaîne, avec `strstr`** : environ 106 caractères.
 - **`setlocale` puis `%lc`** : il faut `#include<locale.h>` et l’appel, environ 20 octets de plus.
 - **Table de 25 emoji écrits en clair** (4 octets chacun) : environ 215 octets.
-- **Lire les quatre premiers octets en `int`** : l’émoticône `:-` ferait lire un octet hors de sa chaîne, qui change d’une exécution à l’autre.
 
 ## Limites
 
 - Le programme suppose que les arguments sont exactement les 25 émoticônes de l’énoncé : une autre chaîne tombe dans une case quelconque de la table et affiche un emoji faux.
-- Le record du classement est de 142 octets : la 165 n’y arrive pas, il manque une astuce sur le hachage ou sur l’écriture de l’UTF-8.
+- Le record du classement est de 142 octets : la 159 n’y arrive pas, il manque une astuce sur le hachage ou sur l’écriture de l’UTF-8.
 
 ## Tests
 
-La version 165 a été exécutée sur l’environnement C++ de code.golf, avec le bouton de test du site depuis le navigateur du panneau, sans enregistrement au classement. Elle a passé les 3 exécutions officielles, à chacun de 6 envois successifs (ordres d’arguments différents). Elle a aussi été compilée avec clang en local et comparée à la table des 25 emoji sur 200 tirages aléatoires d’arguments, sans aucune différence.
+La version 159 a été exécutée sur l’environnement C++ de code.golf, avec le bouton de test du site depuis le navigateur du panneau, sans enregistrement au classement. Elle a passé les 3 exécutions officielles, à chacun de 6 envois successifs (ordres d’arguments différents). Elle a aussi été compilée avec clang en local et comparée à la table des 25 emoji sur 200 tirages aléatoires d’arguments, sans aucune différence.
