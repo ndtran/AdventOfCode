@@ -33,7 +33,7 @@ Le fichier commence par la ligne `#import<ios>`, puis `int main…` sur la ligne
 ### Les idées
 
 - **`setlocale(0,"")` puis `%C`.** `setlocale(0,"")` (catégorie 0, `LC_CTYPE`) reprend la locale de l’environnement, qui est en UTF-8 sur code.golf. `printf("%C",cp)` (synonyme de `%lc`) écrit alors le point de code directement en UTF-8. Tout le calcul des octets `F0 9F b3 b4` des versions précédentes disparaît. Sans `setlocale`, `%lc` n’écrit rien : c’est ce que montrait notre premier essai.
-- **`#import<ios>`** fournit `setlocale` et `printf` sans autre ligne. `#import` est accepté par clang, et `<ios>` tire les déclarations de `<cstdio>` et de `<clocale>`.
+- **`#import<ios>`** fournit `setlocale` et `printf` sans autre ligne. Cela compile sur code.golf (testé) ; on n’a pas cherché pourquoi ces deux fonctions sont visibles.
 - **La table contient `cp^128615`**, avec `128615 = 0x1F667`. Les points de code des emoji sont voisins de `0x1F600` : le ou exclusif les ramène à de petits nombres, de l’ASCII pour la plupart. Le programme refait le même `^128615` après la lecture.
 - **Hachage `*(int*)*v%124276%31`**, comme pour la 159 : lecture des 4 premiers octets en entier, deux modulos, et `v[0][2]?…:7` pour la chaîne de 2 caractères `:-`, fixée à la case 7. Les 24 autres émoticônes tombent dans 24 cases distinctes, et la table fait 30 caractères.
 - **`for(setlocale(0,"");*++v;)`** : l’appel est dans l’initialisation du `for`, ce qui économise un `;`. Et `main(int,char**v)` n’a plus besoin de nommer `argc`.
@@ -81,10 +81,6 @@ Les 25 émoticônes tombent dans 25 cases distinctes parmi 33 ; la plus haute es
 
 ## Les étapes
 
-### 152 octets · `setlocale` et `%C`
-
-Version apportée par un lecteur, d’après la 159. Le préfixe `\360\237` et le calcul de `b3` et `b4` disparaissent : la table ne garde qu’un ou exclusif du point de code.
-
 ### 187 octets · version de départ
 
 `auto h=0u;for(char*p=*v;*p;)h=h*71144+*p++;` calcule le hachage, `int t=u"…"[h%31];` lit la table, `printf` écrit les quatre octets. Une recherche de `K` en `unsigned` avec `%M` donnait au mieux 31 cases, pour `K=71144`.
@@ -107,6 +103,10 @@ Version apportée par un lecteur, d’après la 171 : le hachage `(c+ch)*14829` 
 ### 159 octets · lecture d’un `int` à la place de la boucle
 
 Version apportée par un lecteur, d’après la 165. La boucle `for(c=55;**v;)c=c*87u^*(*v)++` (30 octets) est remplacée par `*(int*)*v%669435%31`, avec `:-` traité à part. L’ancienne piste « lire 4 octets en `int` » était écartée à tort : il suffisait d’exclure la chaîne de 2 caractères.
+
+### 152 octets · `setlocale` et `%C`
+
+Version apportée par un lecteur, d’après la 159. Le préfixe `\360\237` et le calcul de `b3` et `b4` disparaissent : la table ne garde qu’un ou exclusif du point de code.
 
 ## Pistes écartées
 
