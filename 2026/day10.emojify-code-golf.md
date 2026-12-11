@@ -6,6 +6,7 @@ Le programme reçoit en arguments des émoticônes ASCII (`:-D`, `X-P`, `}:-(`, 
 
 | Solution | Octets |
 | --- | ---: |
+| `2[*v]` à la place de `v[0][2]`, `:-` en case 0, table stable au collage | 150 |
 | `setlocale` et `%C`, table de `cp^128615` | 152 |
 | Lecture de 4 octets en `int`, `%669435%31`, `:-` à part | 159 |
 | Hachage `c*87u^ch` depuis 55, `%33u`, table décalée de 33 | 165 |
@@ -21,24 +22,30 @@ Le programme reçoit en arguments des émoticônes ASCII (`:-D`, `X-P`, `}:-(`, 
 - Il y a 3 exécutions par soumission : les 25 émoticônes en ordre aléatoire, puis deux moitiés (12 et 13). Chaque émoticône apparaît une fois.
 - `":-"` est une émoticône à part entière (😶), de 2 caractères. Lire `p[3]` pour elle sortirait de la chaîne : le hachage parcourt donc les chaînes jusqu’au zéro final.
 
-## Solution · 152 octets
+## Solution · 150 octets
 
 ```cpp
 #import<ios>
-int main(int,char**v){for(setlocale(0,"");*++v;)printf("%C\n",u".hr&a%nQgEpȘ.i`ཷ.It.Tz|{wFbe.o"[v[0][2]?*(int*)*v%124276%31:7]^128615);}
+int main(int,char**v){for(setlocale(0,"");*++v;)printf("%C\n",u"E|f2u1z.sQdȌ.}tལ.]`.@nhocRvq.{"[2[*v]?*(int*)*v%124276%31:0]^128627);}
 ```
 
-Le fichier commence par la ligne `#import<ios>`, puis `int main…` sur la ligne suivante. La table fait 30 caractères, dont deux hors ASCII (`U+0218` et `U+0F77`). Aucun idéogramme de compatibilité : pas de piège de normalisation au collage.
+Le fichier commence par la ligne `#import<ios>`, puis `int main…` sur la ligne suivante. La table fait 30 caractères, dont deux hors ASCII (`U+020C` et `U+0F63`). Aucun des deux n’est modifié par une normalisation NFC ou NFKC : pas de piège au collage (voir « La constante `128627` » plus bas).
 
 ### Les idées
 
 - **`setlocale(0,"")` puis `%C`.** `setlocale(0,"")` (catégorie 0, `LC_CTYPE`) reprend la locale de l’environnement, qui est en UTF-8 sur code.golf. `printf("%C",cp)` (synonyme de `%lc`) écrit alors le point de code directement en UTF-8. Tout le calcul des octets `F0 9F b3 b4` des versions précédentes disparaît. Sans `setlocale`, `%lc` n’écrit rien : c’est ce que montrait notre premier essai.
 - **`#import<ios>`** fournit `setlocale` et `printf` sans autre ligne. Cela compile sur code.golf (testé) ; on n’a pas cherché pourquoi ces deux fonctions sont visibles.
-- **La table contient `cp^128615`**, avec `128615 = 0x1F667`. Les points de code des emoji sont voisins de `0x1F600` : le ou exclusif les ramène à de petits nombres, de l’ASCII pour la plupart. Le programme refait le même `^128615` après la lecture.
-- **Hachage `*(int*)*v%124276%31`**, comme pour la 159 : lecture des 4 premiers octets en entier, deux modulos, et `v[0][2]?…:7` pour la chaîne de 2 caractères `:-`, fixée à la case 7. Les 24 autres émoticônes tombent dans 24 cases distinctes, et la table fait 30 caractères.
-- **`for(setlocale(0,"");*++v;)`** : l’appel est dans l’initialisation du `for`, ce qui économise un `;`. Et `main(int,char**v)` n’a plus besoin de nommer `argc`.
+- **La table contient `cp^N`**, avec `N = 128627 = 0x1F673`. Les points de code des emoji sont voisins de `0x1F600` : le ou exclusif les ramène à de petits nombres, de l’ASCII pour la plupart. Le programme refait le même `^N` après la lecture.
+- **Hachage `*(int*)*v%124276%31`** : lecture des 4 premiers octets de l’argument en entier, deux modulos. Les 24 émoticônes de 3 ou 4 caractères tombent dans 24 cases distinctes, et la table fait 30 caractères.
+- **`2[*v]` à la place de `v[0][2]`.** En C++, `a[b]` est `*(a+b)`, donc `2[*v]` est le 3ᵉ caractère de l’argument, en 5 caractères au lieu de 7. C’est le test qui écarte `:-`, la seule chaîne de 2 caractères : son 4ᵉ octet lu serait celui de l’argument suivant. Gain de 2 octets sur la 152.
+- **`:-` en case 0.** Une case libre de la table suffit pour 😶 : la case 0 s’écrit avec un seul chiffre (`:0`), comme la case 7 de la 152, et la case 7 devient un caractère de remplissage.
+- **`for(setlocale(0,"");*++v;)`** : l’appel est dans l’initialisation du `for`, ce qui économise un `;`. Et `main(int,char**v)` n’a pas besoin de nommer `argc`.
 
-Les sections qui suivent (de « Solution · 159 » à « Réutiliser `c` ») décrivent les versions précédentes, qui écrivaient l’UTF-8 octet par octet.
+### La constante `128627`
+
+La 152 utilisait `128615 = 0x1F667`. Le ou exclusif avec `0x1F600 + n` garde en ASCII imprimable les 23 emoji de `U+1F600` à `U+1F642` pour 13 valeurs de `n` seulement (97, 101, 102, 103, 105, 107, 109, 110, 115, 116, 117, 123 et 124), sans `"` ni `\` dans la table. `n = 103` donne la 152 : `🤐` devient alors `U+0F77`, qu’une normalisation NFKC réécrit en deux caractères, et `👿` devient `U+0218`. Avec `n = 115` (`128627`), ces deux emoji deviennent `U+0F63` (lettre tibétaine LA) et `U+020C` (`Ȍ`), tous deux stables en NFC et NFKC. La constante a toujours 6 chiffres : la longueur ne change pas.
+
+Les sections qui suivent (de « Version 159 octets » à « Réutiliser `c` ») décrivent les versions précédentes, qui écrivaient l’UTF-8 octet par octet.
 
 ## Version 159 octets (avant `%C`)
 
@@ -108,6 +115,17 @@ Version apportée par un lecteur, d’après la 165. La boucle `for(c=55;**v;)c=
 
 Version apportée par un lecteur, d’après la 159. Le préfixe `\360\237` et le calcul de `b3` et `b4` disparaissent : la table ne garde qu’un ou exclusif du point de code.
 
+```cpp
+#import<ios>
+int main(int,char**v){for(setlocale(0,"");*++v;)printf("%C\n",u".hr&a%nQgEpȘ.i`ཷ.It.Tz|{wFbe.o"[v[0][2]?*(int*)*v%124276%31:7]^128615);}
+```
+
+### 150 octets · `2[*v]`, `:-` en case 0, constante stable
+
+Trois changements sur la 152. `2[*v]` remplace `v[0][2]` (−2 octets). `:-` passe de la case 7 à la case 0, au même prix. La constante `^128615` devient `^128627` pour que les deux caractères hors ASCII de la table survivent à une normalisation NFKC, sans changer la longueur. La table est refaite avec le même hachage `%124276%31`.
+
+Le hachage lui-même n’a pas bougé : une recherche exhaustive (voir plus bas) montre qu’aucun autre couple `A`, `B` ne fait mieux.
+
 ## Pistes écartées
 
 - **Hachage linéaire `(a·x + b·y + c·z + d·w) % M`** sur les quatre premiers caractères : aucun parfait jusqu’à `M=34`.
@@ -116,12 +134,19 @@ Version apportée par un lecteur, d’après la 159. Le préfixe `\360\237` et l
 - **Dictionnaire `valeur+clé` dans une chaîne, avec `strstr`** : environ 106 caractères.
 - **`setlocale` puis `%lc` avec `#include<locale.h>`** : environ 20 octets de plus, avant de trouver `#import<ios>` et `%C`.
 - **Table de 25 emoji écrits en clair** (4 octets chacun) : environ 215 octets.
+- **Recherche exhaustive de `A`, `B` et de la case de `:-`** pour `2[*v]?*(int*)*v%A%B:K`, avec `A` jusqu’à 700 millions (au-delà, `%A` ne change plus rien : les entiers lus sont plus petits) et `B` de 25 à 40. On minimise chiffres de `A` + chiffres de `B` + chiffres de `K` + longueur de table. Le minimum est 39, atteint par `A=124276`, `B=31`, `K=0`, table de 30 (et par quelques autres `A`, comme 669435). Rien de mieux.
+- **Faire tomber `:-` en case 0 sans test, par un produit** : `*(int*)*v%A*2[*v]%B` donne 0 pour `:-` car son 3ᵉ caractère est nul, et supprime le test (−2 octets). Mais le produit abîme le hachage : environ 16 cases distinctes sur 24 en moyenne, contre 18 sans produit. Aucune solution à coût inférieur ou égal à 42 pour `A` jusqu’à 16,8 millions ; la meilleure fait 47 (`A=488`, `B=47`, table de 42).
+- **Supprimer le test sans rien changer** : sans `2[*v]?`, le 4ᵉ octet de `:-` est celui de l’argument suivant, ou `H` de `HOME=` pour le dernier. Il y a donc 8 valeurs possibles, et les 8 cases correspondantes doivent être libres (on y met 😶). Aucune solution de coût inférieur ou égal à 46 pour `A` jusqu’à 700 millions, alors qu’il en faudrait une à 45 au plus pour gagner un octet.
+- **`A` écrit en constante de caractères** (`'abc'` vaut `0x616263`, 5 octets pour un nombre à 7 chiffres) : le meilleur coût est 40 (`'+4$'`, `B=33`, table de 32), donc pas de gain.
+- **Ne pas écrire le dernier caractère de la table** (le zéro final fournit la valeur 0) : cela demande une constante `N` telle que l’émoji de la dernière case soit `N`, alors que les autres entrées doivent rester de l’ASCII imprimable. Aucune des 13 constantes qui gardent la table imprimable ne donne une entrée nulle.
+- **Un hachage multiplicatif `x*K>>27`**, sans test et avec une lecture en `unsigned` : au mieux 32 cases, avec une constante de 10 chiffres (`2092945501`). L’indice fait 29 caractères et la table 32, soit 61 contre 57 pour la 150.
 
 ## Limites
 
 - Le programme suppose que les arguments sont exactement les 25 émoticônes de l’énoncé : une autre chaîne tombe dans une case quelconque de la table et affiche un emoji faux.
-- Le record du classement est de 142 octets : la 152 n’y arrive pas, il manque une astuce sur le hachage ou sur l’écriture de l’UTF-8.
+- Le record du classement est de 137 octets : la 150 n’y arrive pas. La structure (`#import<ios>` + `setlocale` + `printf` + table de 30 cases + hachage avec test) coûte 90 octets fixes, 33 pour la table et 27 pour l’indice. Atteindre 137 demande une autre idée.
+- La table contient `U+020C` et `U+0F63` : stables en NFC et NFKC, mais `U+020C` serait décomposé par une normalisation NFD ou NFKD. Aucun collage ordinaire ne fait cela.
 
 ## Tests
 
-La version 152 a été exécutée sur l’environnement C++ de code.golf, avec le bouton de test du site depuis le navigateur du panneau, sans enregistrement au classement. Elle a passé les 3 exécutions officielles, à chacun de 6 envois successifs (ordres d’arguments différents). Elle a aussi été compilée avec clang en local et comparée à la table des 25 emoji sur 200 tirages aléatoires d’arguments, sans aucune différence.
+La version 150 a été exécutée sur l’environnement C++ de code.golf, avec le bouton de test du site depuis le navigateur du panneau, sans enregistrement au classement. Elle a passé les 3 exécutions officielles, à chacun de 6 envois successifs (ordres d’arguments différents). Elle a aussi été compilée avec clang en local et comparée à la table des 25 emoji sur 200 tirages aléatoires d’arguments, sans aucune différence.
