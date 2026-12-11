@@ -22,7 +22,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 8 | Dots and Dashes · Morse Encoder | Lua | [code.golf](https://code.golf/morse-encoder#lua) | [day08](day08.morse-encoder-code-golf.md) |
 | 9 | The Oldest Ledger · Arabic to Roman | Kotlin | [code.golf](https://code.golf/arabic-to-roman#kotlin) | [day09](day09.arabic-to-roman-code-golf.md) |
 | 10 | Pictures from Children · Emojify | C++ | [code.golf](https://code.golf/emojify#cpp) | [day10](day10.emojify-code-golf.md) |
-| 11 | Spelling Numbers | C | [code.golf](https://code.golf/spelling-numbers#c) | à venir |
+| 11 | Words for Numbers · Spelling Numbers | C | [code.golf](https://code.golf/spelling-numbers#c) | à venir |
 
 ### Jour 1 · The First Migration
 
@@ -63,3 +63,7 @@ Le bunker tient ses comptes comme en 1959. Le grand registre posé sur le pupitr
 ### Jour 10 · Pictures from Children
 
 La dernière étagère de la salle du courrier ne contient pas de lettres. Des enfants y ont glissé des dessins à la place : un sapin, la place du village, et une étoile posée sur une forme haute et étroite. Pip épingle les dessins au mur et recopie la forme haute au dos du registre. Greta la reconnaît tout de suite : c’est le mât d’antenne du toit du bunker, dessiné par un enfant qui n’y est jamais descendu. L’épreuve est en C++, et il faut traduire des mots dans la même langue d’images que celle des enfants. Le mât est toujours debout, et quelqu’un l’entretient.
+
+### Jour 11 · Words for Numbers
+
+Certaines enveloppes écrivent l’adresse en toutes lettres, car à certaines époques les elfes postiers se méfiaient des chiffres par principe. « Twenty six Candles Row, cellar two. » Le bunker est au bout de Candles Row, seul le numéro de cave compte, et il est épelé. Pip transforme les mots en chiffres pendant que le télégraphe cliquette des encouragements depuis le sous-sol. L’épreuve est en C, ce qui convient, car le bunker a été construit par des gens qui faisaient confiance au C et à rien d’autre. L’adresse se résout : le bunker n’est pas sous la salle du courrier, il est sous la place. Cela veut dire que cinquante ans de courrier ont été livrés un étage au-dessus de ce que tout le monde cherchait.
