@@ -22,7 +22,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 8 | Dots and Dashes · Morse Encoder | Lua | [code.golf](https://code.golf/morse-encoder#lua) | [day08](day08.morse-encoder-code-golf.md) |
 | 9 | The Oldest Ledger · Arabic to Roman | Kotlin | [code.golf](https://code.golf/arabic-to-roman#kotlin) | [day09](day09.arabic-to-roman-code-golf.md) |
 | 10 | Pictures from Children · Emojify | C++ | [code.golf](https://code.golf/emojify#cpp) | [day10](day10.emojify-code-golf.md) |
-| 11 | Words for Numbers · Spelling Numbers | C | [code.golf](https://code.golf/spelling-numbers#c) | à venir |
+| 11 | Words for Numbers · Spelling Numbers | C | [code.golf](https://code.golf/spelling-numbers#c) | [day11](day11.spelling-numbers-code-golf.md) |
 
 ### Jour 1 · The First Migration
 
