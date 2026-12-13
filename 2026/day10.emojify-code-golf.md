@@ -6,6 +6,7 @@ Le programme reçoit en arguments des émoticônes ASCII (`:-D`, `X-P`, `}:-(`, 
 
 | Solution | Octets |
 | --- | ---: |
+| Produit non signé `*6600u%27`, table de 27 cases sans caractères invisibles | 146 |
 | `2[*v]` à la place de `v[0][2]`, `:-` en case 0, table stable au collage | 150 |
 | `setlocale` et `%C`, table de `cp^128615` | 152 |
 | Lecture de 4 octets en `int`, `%669435%31`, `:-` à part | 159 |
@@ -21,6 +22,18 @@ Le programme reçoit en arguments des émoticônes ASCII (`:-D`, `X-P`, `}:-(`, 
 - La locale par défaut est « C » : `printf("%lc",0x1F600)` n’affiche rien. Après `setlocale(0,"")` elle est en UTF-8 et `%C` affiche le point de code.
 - Il y a 3 exécutions par soumission : les 25 émoticônes en ordre aléatoire, puis deux moitiés (12 et 13). Chaque émoticône apparaît une fois.
 - `":-"` est une émoticône à part entière (😶), de 2 caractères. Lire `p[3]` pour elle sortirait de la chaîne : le hachage parcourt donc les chaînes jusqu’au zéro final.
+
+## Solution · 146 octets
+
+```cpp
+#import<ios>
+int main(int,char**v){for(setlocale(0,"");*++v;)printf("%C\n",u"Rv1ȌhdལE|@{usnzQo}f..cq]`t2"[2[*v]?*(int*)*v*6600u%27:7]^128627);}
+```
+
+- **Un produit à la place du double modulo.** Le `u` de `6600u` force le calcul en non signé sur 32 bits : le produit est ramené modulo 2³² avant `%27`. Les 24 émoticônes d’au moins 3 caractères tombent dans 24 cases distinctes. `:-`, seule chaîne de 2 caractères, prend la case libre 7 sans lecture sur 4 octets.
+- **Une table de 27 caractères**, contre 30 dans la version 150. Elle garde le même XOR (`128627`) et ne contient aucun caractère de contrôle.
+
+Les 25 cas ont été vérifiés localement avec Clang 19.1.7 : 250 ordres aléatoires, chacun testé en entier et en deux moitiés, soit 750 exécutions. Score compté en UTF-8, sans saut de ligne final. Pas de soumission sur code.golf pour cette version.
 
 ## Solution · 150 octets
 
