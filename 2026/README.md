@@ -23,6 +23,8 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 9 | The Oldest Ledger · Arabic to Roman | Kotlin | [code.golf](https://code.golf/arabic-to-roman#kotlin) | [day09](day09.arabic-to-roman-code-golf.md) |
 | 10 | Pictures from Children · Emojify | C++ | [code.golf](https://code.golf/emojify#cpp) | [day10](day10.emojify-code-golf.md) |
 | 11 | Words for Numbers · Spelling Numbers | C | [code.golf](https://code.golf/spelling-numbers#c) | [day11](day11.spelling-numbers-code-golf.md) |
+| 12 | The Difference Engine · Levenshtein Distance | Swift | [code.golf](https://code.golf/levenshtein-distance#swift) | [day12](day12.levenshtein-distance-code-golf.md) |
+| 13 | Three in a Row · Tic-tac-toe | Dart | [code.golf](https://code.golf/tic-tac-toe#dart) | [day13](day13.tic-tac-toe-code-golf.md) |
 
 ### Jour 1 · The First Migration
 
@@ -67,3 +69,11 @@ La dernière étagère de la salle du courrier ne contient pas de lettres. Des e
 ### Jour 11 · Words for Numbers
 
 Certaines enveloppes écrivent l’adresse en toutes lettres, car à certaines époques les elfes postiers se méfiaient des chiffres par principe. « Twenty six Candles Row, cellar two. » Le bunker est au bout de Candles Row, seul le numéro de cave compte, et il est épelé. Pip transforme les mots en chiffres pendant que le télégraphe cliquette des encouragements depuis le sous-sol. L’épreuve est en C, ce qui convient, car le bunker a été construit par des gens qui faisaient confiance au C et à rien d’autre. L’adresse se résout : le bunker n’est pas sous la salle du courrier, il est sous la place. Cela veut dire que cinquante ans de courrier ont été livrés un étage au-dessus de ce que tout le monde cherchait.
+
+### Jour 12 · The Difference Engine
+
+Deux listes sont accrochées devant la porte du bunker : le tableau de service de 1974 et une copie retapée à la hâte. Le verrou veut connaître le nombre minimal de lettres à ajouter, supprimer ou remplacer pour passer de l’une à l’autre. À l’œil, Greta ne trouve jamais deux fois le même résultat. Pip confie le calcul au terminal Swift, et les goupilles de la serrure commencent à bouger.
+
+### Jour 13 · Three in a Row
+
+Derrière la porte du bunker, un escalier descend jusqu’à un coffre protégé par trois verrous. Le premier ne demande ni clé ni mot de passe : il faut reconnaître un alignement sur une grille de morpion. Le mécanisme tourne en Dart, par choix du plus jeune membre du comité de 1974. Pip trouve les trois marques alignées et le premier verrou cède. Quelque chose bouge derrière la porte. Greta rappelle qu’un coffre n’est pas censé faire ça.
