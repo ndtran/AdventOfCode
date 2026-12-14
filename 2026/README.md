@@ -25,6 +25,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 11 | Words for Numbers · Spelling Numbers | C | [code.golf](https://code.golf/spelling-numbers#c) | [day11](day11.spelling-numbers-code-golf.md) |
 | 12 | The Difference Engine · Levenshtein Distance | Swift | [code.golf](https://code.golf/levenshtein-distance#swift) | [day12](day12.levenshtein-distance-code-golf.md) |
 | 13 | Three in a Row · Tic-tac-toe | Dart | [code.golf](https://code.golf/tic-tac-toe#dart) | [day13](day13.tic-tac-toe-code-golf.md) |
+| 14 | The Matchstick Gambit · Nim | Julia | [code.golf](https://code.golf/nim#julia) | À venir |
 
 ### Jour 1 · The First Migration
 
@@ -77,3 +78,7 @@ Deux listes sont accrochées devant la porte du bunker : le tableau de service d
 ### Jour 13 · Three in a Row
 
 Derrière la porte du bunker, un escalier descend jusqu’à un coffre protégé par trois verrous. Le premier ne demande ni clé ni mot de passe : il faut reconnaître un alignement sur une grille de morpion. Le mécanisme tourne en Dart, par choix du plus jeune membre du comité de 1974. Pip trouve les trois marques alignées et le premier verrou cède. Quelque chose bouge derrière la porte. Greta rappelle qu’un coffre n’est pas censé faire ça.
+
+### Jour 14 · The Matchstick Gambit
+
+Le deuxième verrou du coffre ressemble à un jeu de veillée : un plateau, quelques allumettes et une règle qui prend Pip de court. Celui qui ramasse la dernière perd. Pip tend la main, mais Greta lui fait signe d’attendre. Le terminal ne comprend que le Julia, et le comité de 1974 avait manifestement une drôle d’idée de la victoire. De l’autre côté de la porte, le poids bouge encore.
