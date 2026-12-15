@@ -26,6 +26,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 12 | The Difference Engine · Levenshtein Distance | Swift | [code.golf](https://code.golf/levenshtein-distance#swift) | [day12](day12.levenshtein-distance-code-golf.md) |
 | 13 | Three in a Row · Tic-tac-toe | Dart | [code.golf](https://code.golf/tic-tac-toe#dart) | [day13](day13.tic-tac-toe-code-golf.md) |
 | 14 | The Matchstick Gambit · Nim | Julia | [code.golf](https://code.golf/nim#julia) | À venir |
+| 15 | Four Discs Down · Connect Four | Elixir | [code.golf](https://code.golf/connect-four#elixir) | À venir |
 
 ### Jour 1 · The First Migration
 
@@ -82,3 +83,7 @@ Derrière la porte du bunker, un escalier descend jusqu’à un coffre protégé
 ### Jour 14 · The Matchstick Gambit
 
 Le deuxième verrou du coffre ressemble à un jeu de veillée : un plateau, quelques allumettes et une règle qui prend Pip de court. Celui qui ramasse la dernière perd. Pip tend la main, mais Greta lui fait signe d’attendre. Le terminal ne comprend que le Julia, et le comité de 1974 avait manifestement une drôle d’idée de la victoire. De l’autre côté de la porte, le poids bouge encore.
+
+### Jour 15 · Four Discs Down
+
+Le troisième verrou du coffre glaciaire est un Puissance 4 : des jetons de laiton tombent dans une grille, et il faut en aligner quatre pour libérer la porte. Pip suit l’ordre indiqué dans le registre pendant que le verrou, programmé en Elixir, laisse tomber les jetons un à un. Au dernier alignement, le verrou cède et la porte du coffre s’ouvre sur une salle qui n’est pas vide.
