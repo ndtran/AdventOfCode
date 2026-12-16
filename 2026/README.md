@@ -27,6 +27,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 13 | Three in a Row · Tic-tac-toe | Dart | [code.golf](https://code.golf/tic-tac-toe#dart) | [day13](day13.tic-tac-toe-code-golf.md) |
 | 14 | The Matchstick Gambit · Nim | Julia | [code.golf](https://code.golf/nim#julia) | À venir |
 | 15 | Four Discs Down · Connect Four | Elixir | [code.golf](https://code.golf/connect-four#elixir) | À venir |
+| 16 | The Cardboard Minefield · Minesweeper | Rust | [code.golf](https://code.golf/minesweeper#rust) | À venir |
 
 ### Jour 1 · The First Migration
 
@@ -87,3 +88,7 @@ Le deuxième verrou du coffre ressemble à un jeu de veillée : un plateau, quel
 ### Jour 15 · Four Discs Down
 
 Le troisième verrou du coffre glaciaire est un Puissance 4 : des jetons de laiton tombent dans une grille, et il faut en aligner quatre pour libérer la porte. Pip suit l’ordre indiqué dans le registre pendant que le verrou, programmé en Elixir, laisse tomber les jetons un à un. Au dernier alignement, le verrou cède et la porte du coffre s’ouvre sur une salle qui n’est pas vide.
+
+### Jour 16 · The Cardboard Minefield
+
+Derrière la porte du coffre glaciaire, le comité de sécurité a laissé un démineur grandeur nature, version carton. Greta lit les chiffres depuis le seuil pendant que Pip avance d’une dalle à l’autre. L’épreuve se joue en Rust : au comité, on tenait à ce que le programme ne plante pas sous les pieds de quelqu’un. Au fond de la salle, deux caisses attendent Pip. La plus petite devait rester fermée jusqu’à Noël ; quelqu’un l’a déjà ouverte et elle est vide.
