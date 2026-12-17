@@ -28,6 +28,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 14 | The Matchstick Gambit · Nim | Julia | [code.golf](https://code.golf/nim#julia) | À venir |
 | 15 | Four Discs Down · Connect Four | Elixir | [code.golf](https://code.golf/connect-four#elixir) | À venir |
 | 16 | The Cardboard Minefield · Minesweeper | Rust | [code.golf](https://code.golf/minesweeper#rust) | À venir |
+| 17 | The Silent Grid · Sudoku | Nim | [code.golf](https://code.golf/sudoku#nim) | À venir |
 
 ### Jour 1 · The First Migration
 
@@ -92,3 +93,7 @@ Le troisième verrou du coffre glaciaire est un Puissance 4 : des jetons de lait
 ### Jour 16 · The Cardboard Minefield
 
 Derrière la porte du coffre glaciaire, le comité de sécurité a laissé un démineur grandeur nature, version carton. Greta lit les chiffres depuis le seuil pendant que Pip avance d’une dalle à l’autre. L’épreuve se joue en Rust : au comité, on tenait à ce que le programme ne plante pas sous les pieds de quelqu’un. Au fond de la salle, deux caisses attendent Pip. La plus petite devait rester fermée jusqu’à Noël ; quelqu’un l’a déjà ouverte et elle est vide.
+
+### Jour 17 · The Silent Grid
+
+La grande caisse n’a pas de couvercle, mais une console qui ne veut rien savoir tant que son sudoku n’est pas rempli. Une erreur, et il faudra attendre cinquante ans de plus. Greta sourit en découvrant que la console tourne en Nim : en 1974, le comité aurait dû attendre des décennies rien que pour se plaindre du langage. Pip complète la grille. La caisse s’ouvre sur un souffle d’air rassis, mais le noyau, lui, est encore chaud.
