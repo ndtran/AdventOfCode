@@ -29,6 +29,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 15 | Four Discs Down · Connect Four | Elixir | [code.golf](https://code.golf/connect-four#elixir) | À venir |
 | 16 | The Cardboard Minefield · Minesweeper | Rust | [code.golf](https://code.golf/minesweeper#rust) | À venir |
 | 17 | The Silent Grid · Sudoku | Nim | [code.golf](https://code.golf/sudoku#nim) | À venir |
+| 18 | The Flickering Windows · Game of Life | Zig | [code.golf](https://code.golf/game-of-life#zig) | À venir |
 
 ### Jour 1 · The First Migration
 
@@ -97,3 +98,7 @@ Derrière la porte du coffre glaciaire, le comité de sécurité a laissé un d�
 ### Jour 17 · The Silent Grid
 
 La grande caisse n’a pas de couvercle, mais une console qui ne veut rien savoir tant que son sudoku n’est pas rempli. Une erreur, et il faudra attendre cinquante ans de plus. Greta sourit en découvrant que la console tourne en Nim : en 1974, le comité aurait dû attendre des décennies rien que pour se plaindre du langage. Pip complète la grille. La caisse s’ouvre sur un souffle d’air rassis, mais le noyau, lui, est encore chaud.
+
+### Jour 18 · The Flickering Windows
+
+Le noyau s’allume et, à chaque génération, des cases apparaissent ou s’éteignent sur sa console. Pip croit à un faux contact jusqu’à ce que les fenêtres de l’atelier se mettent à clignoter au même rythme. L’épreuve tourne en Zig : le noyau veut dessiner le sapin de la place sur la façade. Greta repose son fusible de secours. Cette fois, le problème n’est pas électrique.
