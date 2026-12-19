@@ -30,6 +30,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 16 | The Cardboard Minefield · Minesweeper | Rust | [code.golf](https://code.golf/minesweeper#rust) | À venir |
 | 17 | The Silent Grid · Sudoku | Nim | [code.golf](https://code.golf/sudoku#nim) | À venir |
 | 18 | The Flickering Windows · Game of Life | Zig | [code.golf](https://code.golf/game-of-life#zig) | À venir |
+| 19 | The Star Chart · Pascal’s Triangle | Pascal | [code.golf](https://code.golf/pascals-triangle#pascal) | À venir |
 
 ### Jour 1 · The First Migration
 
@@ -102,3 +103,7 @@ La grande caisse n’a pas de couvercle, mais une console qui ne veut rien savoi
 ### Jour 18 · The Flickering Windows
 
 Le noyau s’allume et, à chaque génération, des cases apparaissent ou s’éteignent sur sa console. Pip croit à un faux contact jusqu’à ce que les fenêtres de l’atelier se mettent à clignoter au même rythme. L’épreuve tourne en Zig : le noyau veut dessiner le sapin de la place sur la façade. Greta repose son fusible de secours. Cette fois, le problème n’est pas électrique.
+
+### Jour 19 · The Star Chart
+
+Le noyau est réveillé, mais le traîneau ne décolle pas sans carte du ciel. Greta rallume le vieil ordinateur de la tour : depuis la migration, plus personne ne l’entretient, et il ne parle que Pascal. Pip lui confie le triangle de Pascal. Les étoiles gagnent la coupole et, dans le hangar, les patins se soulèvent un instant avant de retomber. C’est le premier signe que le traîneau peut encore voler.
