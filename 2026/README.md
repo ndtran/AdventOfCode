@@ -31,6 +31,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 17 | The Silent Grid · Sudoku | Nim | [code.golf](https://code.golf/sudoku#nim) | À venir |
 | 18 | The Flickering Windows · Game of Life | Zig | [code.golf](https://code.golf/game-of-life#zig) | À venir |
 | 19 | The Star Chart · Pascal’s Triangle | Pascal | [code.golf](https://code.golf/pascals-triangle#pascal) | À venir |
+| 20 | Snow in Triangles · Sierpiński Triangle | Perl | [code.golf](https://code.golf/sierpi%C5%84ski-triangle#perl) | À venir |
 
 ### Jour 1 · The First Migration
 
@@ -107,3 +108,7 @@ Le noyau s’allume et, à chaque génération, des cases apparaissent ou s’é
 ### Jour 19 · The Star Chart
 
 Le noyau est réveillé, mais le traîneau ne décolle pas sans carte du ciel. Greta rallume le vieil ordinateur de la tour : depuis la migration, plus personne ne l’entretient, et il ne parle que Pascal. Pip lui confie le triangle de Pascal. Les étoiles gagnent la coupole et, dans le hangar, les patins se soulèvent un instant avant de retomber. C’est le premier signe que le traîneau peut encore voler.
+
+### Jour 20 · Snow in Triangles
+
+Sur la place, Greta lève les yeux : les flocons dessinent des triangles emboîtés qui reproduisent la carte du ciel de la coupole. Ce n’est pas une drôle de météo, c’est le pôle Nord qui étalonne le traîneau avant le départ. Pip doit faire tenir la routine en Perl dans les derniers octets de l’EEPROM. Sans elle, le traîneau ne saura pas où est le haut.
