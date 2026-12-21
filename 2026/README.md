@@ -32,6 +32,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 18 | The Flickering Windows · Game of Life | Zig | [code.golf](https://code.golf/game-of-life#zig) | À venir |
 | 19 | The Star Chart · Pascal’s Triangle | Pascal | [code.golf](https://code.golf/pascals-triangle#pascal) | À venir |
 | 20 | Snow in Triangles · Sierpiński Triangle | Perl | [code.golf](https://code.golf/sierpi%C5%84ski-triangle#perl) | À venir |
+| 21 | The Spiral Turntable · Number Spiral | R | [code.golf](https://code.golf/number-spiral#r) | À venir |
 
 ### Jour 1 · The First Migration
 
@@ -112,3 +113,7 @@ Le noyau est réveillé, mais le traîneau ne décolle pas sans carte du ciel. G
 ### Jour 20 · Snow in Triangles
 
 Sur la place, Greta lève les yeux : les flocons dessinent des triangles emboîtés qui reproduisent la carte du ciel de la coupole. Ce n’est pas une drôle de météo, c’est le pôle Nord qui étalonne le traîneau avant le départ. Pip doit faire tenir la routine en Perl dans les derniers octets de l’EEPROM. Sans elle, le traîneau ne saura pas où est le haut.
+
+### Jour 21 · The Spiral Turntable
+
+Sur le toit de l’atelier, une spirale de nombres a presque disparu sous la neige. Greta dégage les dalles du plateau pendant que Pip interroge le contrôleur en R. Sans le bon numéro, le traîneau reste de travers et le plateau refuse de tourner. Quand le verrou s’enclenche enfin, on l’entend jusque sur la place.
