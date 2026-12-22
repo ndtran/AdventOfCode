@@ -33,6 +33,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 19 | The Star Chart · Pascal’s Triangle | Pascal | [code.golf](https://code.golf/pascals-triangle#pascal) | À venir |
 | 20 | Snow in Triangles · Sierpiński Triangle | Perl | [code.golf](https://code.golf/sierpi%C5%84ski-triangle#perl) | À venir |
 | 21 | The Spiral Turntable · Number Spiral | R | [code.golf](https://code.golf/number-spiral#r) | À venir |
+| 22 | The Infinite Snowflake · Mandelbrot | PowerShell | [code.golf](https://code.golf/mandelbrot#powershell) | À venir |
 
 ### Jour 1 · The First Migration
 
@@ -117,3 +118,7 @@ Sur la place, Greta lève les yeux : les flocons dessinent des triangles emboît
 ### Jour 21 · The Spiral Turntable
 
 Sur le toit de l’atelier, une spirale de nombres a presque disparu sous la neige. Greta dégage les dalles du plateau pendant que Pip interroge le contrôleur en R. Sans le bon numéro, le traîneau reste de travers et le plateau refuse de tourner. Quand le verrou s’enclenche enfin, on l’entend jusque sur la place.
+
+### Jour 22 · The Infinite Snowflake
+
+Le plan de vol est prêt, mais le noyau réclame encore un dessin. Dans une vieille fenêtre PowerShell, Pip regarde se former un flocon dont chaque bord semble en cacher un autre. Il s’arrête juste à temps pour que la console affiche « PRE-FLIGHT OK ». Greta sent le plancher vibrer sous ses bottes : le traîneau est prêt pour la suite.
