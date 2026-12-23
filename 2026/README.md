@@ -34,6 +34,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 20 | Snow in Triangles · Sierpiński Triangle | Perl | [code.golf](https://code.golf/sierpi%C5%84ski-triangle#perl) | À venir |
 | 21 | The Spiral Turntable · Number Spiral | R | [code.golf](https://code.golf/number-spiral#r) | À venir |
 | 22 | The Infinite Snowflake · Mandelbrot | PowerShell | [code.golf](https://code.golf/mandelbrot#powershell) | À venir |
+| 23 | The Trees in the Square · Christmas Trees | Haskell | [code.golf](https://code.golf/christmas-trees#haskell) | À venir |
 
 ### Jour 1 · The First Migration
 
@@ -122,3 +123,7 @@ Sur le toit de l’atelier, une spirale de nombres a presque disparu sous la nei
 ### Jour 22 · The Infinite Snowflake
 
 Le plan de vol est prêt, mais le noyau réclame encore un dessin. Dans une vieille fenêtre PowerShell, Pip regarde se former un flocon dont chaque bord semble en cacher un autre. Il s’arrête juste à temps pour que la console affiche « PRE-FLIGHT OK ». Greta sent le plancher vibrer sous ses bottes : le traîneau est prêt pour la suite.
+
+### Jour 23 · The Trees in the Square
+
+À la tombée du jour, l’atelier ramène l’étoile sur la place et décore les sapins du plus petit au plus grand. Le contrôleur des guirlandes tourne en Haskell, vestige d’un elfe parti pêcher après avoir prouvé que tout fonctionnerait. Pip lui fournit les hauteurs des arbres, l’étoile retrouve sa place au sommet du plus grand et, sous la neige, le noyau se tait enfin.
