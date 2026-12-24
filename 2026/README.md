@@ -35,6 +35,7 @@ La règle est simple : résoudre l’épreuve avec le moins d’octets possible.
 | 21 | The Spiral Turntable · Number Spiral | R | [code.golf](https://code.golf/number-spiral#r) | À venir |
 | 22 | The Infinite Snowflake · Mandelbrot | PowerShell | [code.golf](https://code.golf/mandelbrot#powershell) | À venir |
 | 23 | The Trees in the Square · Christmas Trees | Haskell | [code.golf](https://code.golf/christmas-trees#haskell) | À venir |
+| 24 | The Song at Midnight · 12 Days of Christmas | COBOL | [code.golf](https://code.golf/12-days-of-christmas#cobol) | À venir |
 
 ### Jour 1 · The First Migration
 
@@ -127,3 +128,7 @@ Le plan de vol est prêt, mais le noyau réclame encore un dessin. Dans une viei
 ### Jour 23 · The Trees in the Square
 
 À la tombée du jour, l’atelier ramène l’étoile sur la place et décore les sapins du plus petit au plus grand. Le contrôleur des guirlandes tourne en Haskell, vestige d’un elfe parti pêcher après avoir prouvé que tout fonctionnerait. Pip lui fournit les hauteurs des arbres, l’étoile retrouve sa place au sommet du plus grand et, sous la neige, le noyau se tait enfin.
+
+### Jour 24 · The Song at Midnight
+
+À minuit, on n’entend plus que le claquement du lecteur de cartes dans l’ancien hall des serveurs. Le gros ordinateur a échappé à la migration parce qu’il ne passait pas la porte. Il lui manque pourtant une carte pour chanter ses douze couplets en COBOL. Punch Card, qui tenait les comptes depuis le premier jour, la rend enfin à Pip. Le sapin s’allume sur la place et Greta ferme son registre : personne ne doit un octet à janvier.
