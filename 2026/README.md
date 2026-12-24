@@ -132,3 +132,22 @@ Le plan de vol est prêt, mais le noyau réclame encore un dessin. Dans une viei
 ### Jour 24 · The Song at Midnight
 
 À minuit, on n’entend plus que le claquement du lecteur de cartes dans l’ancien hall des serveurs. Le gros ordinateur a échappé à la migration parce qu’il ne passait pas la porte. Il lui manque pourtant une carte pour chanter ses douze couplets en COBOL. Punch Card, qui tenait les comptes depuis le premier jour, la rend enfin à Pip. Le sapin s’allume sur la place et Greta ferme son registre : personne ne doit un octet à janvier.
+
+## Scores du 24 décembre
+
+Tailles des variantes documentées, pas des records du classement. Les minima en octets et en caractères peuvent provenir de variantes différentes. Aucun nouveau code source n’est publié dans ce bilan.
+
+| Jour | Épreuve | Langage | Octets | Caractères |
+| ---: | --- | --- | ---: | ---: |
+| 1 | Fizz Buzz | Python | 58 | 53 |
+| 6 | Look and Say | Ruby | 53 | 51 |
+| 8 | Morse Encoder | Lua | 156 | — |
+| 14 | Nim | Julia | 72 | — |
+| 15 | Connect Four | Elixir | 210 | — |
+| 16 | Minesweeper | Rust | 174 | — |
+| 17 | Sudoku | Nim | 395 | — |
+| 18 | Game of Life | Zig | 197 | — |
+| 19 | Pascal’s Triangle | Pascal | 111 | — |
+| 20 | Sierpiński Triangle | Perl | 43 | 41 |
+| 21 | Number Spiral | R | 56 | — |
+| 22 | Mandelbrot | PowerShell | 109 | 105 |
